@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stay Safe This Tax Season | F-Secure</title>
+  <link rel="icon" type="image/png" href="Assets/images/favicon.png" />
+  <style>
+    /* ── Fonts ────────────────────────────────────────────── */
+    @font-face {
+      font-family: 'Dazzed';
+      src: url('assets/woff2/Dazzed-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Dazzed';
+      src: url('assets/woff2/Dazzed-RegularItalic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Dazzed';
+      src: url('assets/woff2/Dazzed-Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Dazzed';
+      src: url('assets/woff2/Dazzed-MediumItalic.woff2') format('woff2');
+      font-weight: 500;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Dazzed';
+      src: url('assets/woff2/Dazzed-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Dazzed';
+      src: url('assets/woff2/Dazzed-SemiBoldItalic.woff2') format('woff2');
+      font-weight: 600;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Dazzed';
+      src: url('assets/woff2/Dazzed-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Dazzed';
+      src: url('assets/woff2/Dazzed-BoldItalic.woff2') format('woff2');
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    /* ── Reset & Base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* F-Secure brand colors — matches f-secure.com */
+      --fs-blue:        #003CFF;
+      --fs-navy:        #0A1E3C;
+      --fs-charcoal:    #001423;
+      --fs-off-white:   #FAF5F5;
+      --fs-light-gray:  #EDEFF2;
+      --fs-border:      #D2DCE6;
+      --fs-white:       #FFFFFF;
+      --fs-cyan:        #1EE6FA;  /* signature gradient end */
+
+      /* Gradients */
+      --fs-gradient:    linear-gradient(135deg, #003CFF 0%, #1EE6FA 100%);
+      --fs-gradient-h:  linear-gradient(90deg, #003CFF 0%, #1EE6FA 100%);
+      --fs-hero-bg:     radial-gradient(ellipse at 90% 10%, #1A55FF 0%, #0030C0 30%, #001228 65%, #000A18 100%);
+
+      /* Light-theme tokens */
+      --bg-page:        #FFFFFF;
+      --bg-alt:         #FAF5F5;
+      --bg-card:        #FFFFFF;
+      --bg-card-hover:  #F7F9FF;
+      --text-1:         #0A1E3C;
+      --text-2:         #3D5370;
+      --text-3:         #718096;
+      --border:         #D2DCE6;
+      --border-subtle:  #EDEFF2;
+      --shadow:         0 2px 12px rgba(10, 30, 60, 0.07);
+      --shadow-hover:   0 6px 24px rgba(10, 30, 60, 0.12);
+      --radius:         13px;
+      --font:           'Dazzed', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-page);
+      color: var(--text-1);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    p { font-weight: 500; }
+
+    a { color: var(--fs-blue); text-decoration: none; }
+    a:hover { color: var(--fs-navy); text-decoration: underline; }
+
+    /* ── Layout helpers ───────────────────────────────────── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 80px 0; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fs-blue);
+      border: 1px solid rgba(0, 60, 255, 0.25);
+      border-radius: 100px;
+      padding: 4px 14px;
+      margin-bottom: 18px;
+      background: rgba(0, 60, 255, 0.05);
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--text-1);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-intro {
+      font-size: 1.05rem;
+      color: var(--text-2);
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    /* ── Nav ──────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--fs-white);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 0;
+      box-shadow: 0 1px 6px rgba(10, 30, 60, 0.06);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    /* Show the F-Secure logo in blue on white nav */
+    .logo svg path[fill="white"] { fill: var(--fs-navy); }
+
+    .nav-badge {
+      font-size: 12px;
+      background: rgba(0, 60, 255, 0.07);
+      color: var(--fs-blue);
+      border: 1px solid rgba(0, 60, 255, 0.2);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-1);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--fs-blue);
+      background: rgba(0, 60, 255, 0.05);
+    }
+
+    /* ── Breadcrumb ───────────────────────────────────────── */
+    .breadcrumb {
+      position: sticky;
+      top: 58px;
+      z-index: 99;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 0;
+    }
+
+    .breadcrumb-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    .breadcrumb-trail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breadcrumb a { color: var(--fs-blue); }
+    .breadcrumb span { color: var(--border); }
+
+
+    /* ── Hero ─────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      padding: 104px 0 94px;
+      overflow: hidden;
+      background: var(--fs-hero-bg);
+    }
+
+    .hero .container {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-image {
+      flex: 0 0 420px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -100px;
+      width: 640px;
+      height: 640px;
+      background: radial-gradient(ellipse, rgba(0, 60, 255, 0.22) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fs-cyan);
+      margin-bottom: 22px;
+    }
+
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+      max-width: 760px;
+      color: #FFFFFF;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: #FFFFFF;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #FFFFFF;
+      font-weight: 500;
+      max-width: 580px;
+      margin-bottom: 52px;
+      line-height: 1.65;
+    }
+
+    /* Audio section */
+    #audio {
+      padding-bottom: 40px;
+    }
+
+    #audio h2 {
+      text-align: center;
+      padding: 0 180px;
+      margin-bottom: 40px;
+    }
+
+    /* Stats section */
+    #stats {
+      background: #FAF5F5;
+    }
+
+    #stats h2 {
+      margin-bottom: 40px;
+    }
+
+    /* Stats carousel */
+    .stats-carousel-wrapper {
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .stats-carousel-track {
+      display: flex;
+      gap: 18px;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-card {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(0, 60, 255, 0.3);
+    }
+
+    .stat-card::after {
+      content: attr(data-source);
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 20, 35, 0.92);
+      backdrop-filter: blur(6px);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      font-size: 0.7rem;
+      color: rgba(210, 220, 230, 0.85);
+      line-height: 1.55;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .stat-card:hover::after {
+      opacity: 1;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-number span {
+      color: #003CFF;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #0A1E3C;
+      line-height: 1.5;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .carousel-dot.active {
+      background: var(--fs-blue);
+      transform: scale(1.35);
+    }
+
+    /* ── Threat landscape ─────────────────────────────────── */
+    .threats-section {
+      background: #FFFFFF;
+    }
+
+    #threats h2,
+    #threats .section-intro {
+      text-align: center;
+    }
+
+    #threats .section-intro {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .threats-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .threats-nav-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 14px;
+    }
+
+    .threat-nav-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      border-left: 3px solid transparent;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-3);
+      cursor: pointer;
+      font-family: var(--font);
+      transition: color 0.15s, border-color 0.15s;
+      line-height: 1.4;
+    }
+
+    .threat-nav-item:hover {
+      color: var(--text-1);
+    }
+
+    .threat-nav-item.active {
+      color: var(--fs-blue);
+      border-left-color: var(--fs-blue);
+    }
+
+    .threat-content {
+      display: none;
+    }
+
+    .threat-content.active {
+      display: block;
+    }
+
+    .threat-content h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    .threat-content p {
+      font-size: 0.95rem;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .threats-tabs { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* ── Tips ─────────────────────────────────────────────── */
+    #tips {
+      padding: 56px 0 24px;
+      background: #FFFFFF;
+    }
+
+    #tips h2,
+    #tips .section-intro {
+      text-align: center;
+    }
+
+    #tips .section-intro {
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 32px;
+    }
+
+    .tips-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .tips-bullet-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tips-bullet-item {
+      display: flex;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .tip-num-badge {
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #003CFF;
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+
+    .tip-text h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .tip-text p {
+      font-size: 0.82rem;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    .tips-sticky-image {
+      position: sticky;
+      top: 110px;
+    }
+
+    .tips-sticky-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    #tips .tips-sticky-image img {
+      height: calc(100vh - 130px);
+    }
+
+    @media (max-width: 900px) {
+      .tips-layout { grid-template-columns: 1fr; gap: 40px; }
+      .tips-sticky-image { position: static; }
+      .tips-sticky-image img { height: 340px; }
+    }
+
+    /* ── Red Flags ────────────────────────────────────────── */
+    .flags-section {
+      background: var(--bg-alt);
+    }
+
+    #red-flags h2,
+    #red-flags .section-intro {
+      text-align: center;
+    }
+
+    #red-flags .section-intro {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .flags-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .flag-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .flag-card h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .flag-card p {
+      font-size: 0.8rem;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    /* ── If compromised ───────────────────────────────────── */
+    #compromised {
+      padding: 56px 0 40px;
+      background: #FAF5F5;
+    }
+
+    #compromised h2,
+    #compromised .section-intro {
+      text-align: center;
+    }
+
+    #compromised .section-intro {
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 32px;
+    }
+
+    /* ── Audio player ─────────────────────────────────────── */
+    .audio-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+
+    .audio-meta {
+      margin-bottom: 20px;
+    }
+
+    .audio-meta h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 4px;
+    }
+
+    .audio-meta p {
+      font-size: 0.82rem;
+      color: var(--text-3);
+    }
+
+    .audio-section audio {
+      width: 100%;
+      height: 40px;
+      accent-color: var(--fs-blue);
+    }
+
+    /* ── Quote banner ─────────────────────────────────────── */
+    .quote-banner {
+      margin: 32px 0 16px;
+    }
+
+    .quote-banner p {
+      font-size: 0.72rem;
+      color: var(--text-2);
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    .quote-source {
+      font-size: 0.72rem;
+      color: var(--text-3);
+      margin-top: 12px;
+      font-style: normal;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Resources ────────────────────────────────────────── */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .resource-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      color: var(--text-2);
+      font-size: 0.85rem;
+    }
+
+    .resource-link:hover {
+      color: var(--text-1);
+      text-decoration: none;
+    }
+
+    .resource-link .r-icon { font-size: 16px; flex-shrink: 0; color: var(--fs-blue); }
+
+    .resource-link .r-source {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fs-blue);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* ── CTA Banner ───────────────────────────────────────── */
+    .cta-banner {
+      background: var(--fs-hero-bg);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin: 0 0 0 0;
+    }
+
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--fs-gradient-h);
+    }
+
+    .cta-banner h2 {
+      color: #fff;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      color: rgba(210, 220, 230, 0.8);
+      font-size: 1rem;
+      max-width: 540px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--fs-blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 14px 28px;
+      border-radius: 30px;
+      transition: background 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary:hover {
+      background: #0030D6;
+      box-shadow: 0 4px 18px rgba(0, 60, 255, 0.35);
+      text-decoration: none;
+      color: #fff;
+    }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    footer {
+      background: var(--fs-charcoal);
+      padding: 40px 0 32px;
+    }
+
+    .footer-top {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-tagline {
+      font-size: 0.78rem;
+      color: rgba(210, 220, 230, 0.5);
+      max-width: 260px;
+      line-height: 1.5;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link-group h4 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(210, 220, 230, 0.45);
+      margin-bottom: 10px;
+    }
+
+    .footer-link-group a {
+      display: block;
+      font-size: 0.82rem;
+      color: rgba(210, 220, 230, 0.7);
+      margin-bottom: 6px;
+    }
+
+    .footer-link-group a:hover { color: #fff; text-decoration: none; }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p { font-size: 0.75rem; color: rgba(210, 220, 230, 0.4); }
+
+    /* ── Utility ──────────────────────────────────────────── */
+    .text-center { text-align: center; }
+    .text-center .section-intro { margin-left: auto; margin-right: auto; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      margin: 0;
+    }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 56px 0; }
+      .hero { padding: 64px 0 52px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .quote-banner { padding: 24px 22px; }
+      .cta-banner { padding: 36px 24px; }
+      .footer-top { flex-direction: column; }
+      .footer-links { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ─────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <!-- F-Secure logo: icon stays blue, wordmark rendered in navy for white nav -->
+      <svg style="height:30px;width:auto" viewBox="0 0 866 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_nav)">
+          <path d="M66.67 66.67H133.34V0H66.67C29.85 0 0 29.85 0 66.67V200H66.67V66.67Z" fill="#003CFF"/>
+          <path d="M75 133.33H133.33V75C101.11 75 75 101.12 75 133.33Z" fill="#003CFF"/>
+          <path d="M218.6 33.28H269.61V55.4H223.25V75H269.61V94.59H223.25V133.33H200V51.88C200 41.17 207.89 33.28 218.6 33.28Z" fill="#0A1E3C"/>
+          <path d="M330.22 75H283.86V94.59H330.22V75Z" fill="#0A1E3C"/>
+          <path d="M381.14 50.61C370.99 50.61 366.62 56.39 366.62 62.02C366.62 68.64 373.38 70.9 386.49 74.98C389.45 75.97 392.13 76.53 394.8 77.52C411.15 83.16 421.86 89.92 421.86 106.69C421.86 124.73 403.96 135.3 382.83 135.3C361.7 135.3 341.12 123.04 341.12 101.2H363.95C363.95 109.09 372.83 115.57 382.83 115.57C392.83 115.57 399.32 111.91 399.32 106.55C399.32 100.35 392.13 98.52 384.1 95.7C379.45 94.29 374.66 92.88 370.71 91.33C352.67 84.28 344.08 75.55 344.08 62.02C344.08 43.84 361.84 31.3 382.13 31.3C403.55 31.3 416.8 45.11 419.33 62.02H396.5C394.53 54.97 388.47 50.61 381.14 50.61Z" fill="#0A1E3C"/>
+          <path d="M474 135.31C451.74 135.31 433.13 117.41 433.13 94.58C433.13 71.75 451.73 53.85 474 53.85C493.59 53.85 514.16 71.61 514.16 96.69V100.78H454.27C456.81 111.07 464.56 116.99 474 116.99C482.03 116.99 487.81 113.75 490.49 109.66H511.91C507.4 124.46 491.2 135.31 474 135.31ZM492.18 86.83C489.64 77.67 482.32 72.31 474 72.31C465.68 72.31 457.37 77.1 454.41 86.83H492.18Z" fill="#0A1E3C"/>
+          <path d="M566.59 135.31C543.2 135.31 525.86 117.13 525.86 94.02C525.86 70.91 543.19 53.86 566.59 53.86C588.43 53.86 603.37 69.92 606.33 87.82H585.33C582.37 78.94 575.32 73.45 566.59 73.45C554.89 73.45 546.72 81.62 546.72 94.03C546.72 106.44 554.89 115.59 566.59 115.59C576.03 115.59 582.51 111.36 585.33 103.05H606.19C603.37 121.65 588.58 135.32 566.59 135.32V135.31Z" fill="#0A1E3C"/>
+          <path d="M655.55 135.31C632.02 135.31 618.77 122.49 618.77 99.38V55.4H640.33V99.37C640.33 109.8 645.83 115.58 655.55 115.58C665.27 115.58 670.91 109.8 670.91 99.37V55.4H692.47V99.37C692.47 122.48 679.22 135.3 655.55 135.3V135.31Z" fill="#0A1E3C"/>
+          <path d="M724.55 55.4H759.78V75H727.79V133.33H706.65V73.44C706.65 62.87 714.12 55.4 724.55 55.4Z" fill="#0A1E3C"/>
+          <path d="M807.84 135.31C785.57 135.31 766.97 117.41 766.97 94.58C766.97 71.75 785.57 53.85 807.84 53.85C827.43 53.85 848 71.61 848 96.69V100.78H788.11C790.65 111.07 798.4 116.99 807.84 116.99C815.87 116.99 821.65 113.75 824.33 109.66H845.75C841.24 124.46 825.03 135.31 807.84 135.31ZM826.02 86.83C823.48 77.67 816.16 72.31 807.84 72.31C799.52 72.31 791.21 77.1 788.25 86.83H826.02Z" fill="#0A1E3C"/>
+          <path d="M855.09 130.74H853.57V121.49H857.08C858.2 121.49 859.04 121.7 859.6 122.12C860.17 122.54 860.45 123.22 860.45 124.15C860.45 124.98 860.22 125.59 859.76 125.98C859.3 126.37 858.72 126.6 858.04 126.67L860.63 130.74H858.91L856.52 126.79H855.09V130.74ZM856.79 125.49C857.07 125.49 857.34 125.48 857.61 125.46C857.87 125.44 858.1 125.37 858.29 125.27C858.48 125.17 858.64 125.02 858.76 124.83C858.88 124.64 858.94 124.38 858.94 124.04C858.94 123.76 858.88 123.53 858.75 123.37C858.62 123.21 858.46 123.08 858.27 122.99C858.08 122.9 857.86 122.84 857.62 122.82C857.38 122.8 857.15 122.79 856.93 122.79H855.1V125.49H856.8H856.79Z" fill="#0A1E3C"/>
+          <path d="M856.81 118.48C861.02 118.48 864.45 121.91 864.45 126.12C864.45 130.33 861.02 133.76 856.81 133.76C852.6 133.76 849.17 130.33 849.17 126.12C849.17 121.91 852.6 118.48 856.81 118.48ZM856.81 116.93C851.74 116.93 847.62 121.04 847.62 126.12C847.62 131.2 851.73 135.31 856.81 135.31C861.89 135.31 866 131.2 866 126.12C866 121.04 861.89 116.93 856.81 116.93Z" fill="#0A1E3C"/>
+        </g>
+        <defs><clipPath id="clip0_nav"><rect width="866" height="200" fill="white"/></clipPath></defs>
+      </svg>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Sub-nav ─────────────────────────────────────────────── -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <div class="nav-links">
+      <a class="nav-link" href="#stats">Threat Stats</a>
+      <a class="nav-link" href="#audio">Threat Briefing</a>
+      <a class="nav-link" href="#threats">Scammer Tactics</a>
+      <a class="nav-link" href="#tips">Protect Yourself</a>
+      <a class="nav-link" href="#red-flags">Red Flags</a>
+      <a class="nav-link" href="#compromised">If Targeted</a>
+      <a class="nav-link" href="#resources">Resources</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Hero ────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Cybersecurity Awareness · Tax Season 2026</p>
+      <h1>Scammers work hardest <em>while you file your taxes.</em></h1>
+      <p class="hero-sub">
+        Tax season is peak season for identity thieves, phishing attacks, and fraud.
+        Here's what they're doing, and exactly how to stop them.
+      </p>
+    </div>
+    <div class="hero-image">
+      <img src="Assets/images/hero-image.png" alt="Stay protected this tax season" />
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats ────────────────────────────────────────────────── -->
+<section id="stats">
+  <div class="container">
+
+    <h2>Threats by the numbers</h2>
+    <div class="stats-carousel-wrapper">
+      <div class="stats-carousel-track">
+      <div class="stat-card" data-source="Source: FTC Consumer Sentinel Network Data Book 2024">
+        <div class="stat-number"><span>$12.5B+</span></div>
+        <div class="stat-label">lost to fraud in the US in 2024, a 25% increase over 2023, with 1.1 million identity theft reports</div>
+      </div>
+      <div class="stat-card" data-source="Source: Broadcom/Symantec Security Center, via CyberSecurityNews.com & GBHackers (Feb 2025)">
+        <div class="stat-number"><span>3,500+</span></div>
+        <div class="stat-label">IRS/tax-themed phishing and malicious domains identified in January 2025 alone</div>
+      </div>
+      <div class="stat-card" data-source="Source: FTC — Top Text Scams of 2024 (April 2025), ftc.gov">
+        <div class="stat-number"><span>$470M</span></div>
+        <div class="stat-label">lost to text scams in 2024, up nearly $100M from 2023 and 5x the 2020 total</div>
+      </div>
+      <div class="stat-card" data-source="Source: GASA Global State of Scams 2025 (n=46,000, 42 countries)">
+        <div class="stat-number"><span>64%</span></div>
+        <div class="stat-label">of scams succeed within 24 hours of first contact, with 47% happening within minutes</div>
+      </div>
+      <div class="stat-card" data-source="Source: GASA Global State of Scams 2025 (n=46,000, 42 countries)">
+        <div class="stat-number"><span>53%</span></div>
+        <div class="stat-label">of scams are delivered via phone calls; SMS follows at 51%, the two dominant channels for IRS impersonation</div>
+      </div>
+      <div class="stat-card" data-source="Source: GASA Global State of Scams 2025 (n=46,000, 42 countries)">
+        <div class="stat-number"><span>70%</span></div>
+        <div class="stat-label">of scam victims never report the incident — they don't know who can help them</div>
+      </div>
+      <div class="stat-card" data-source="Source: GASA Global State of Scams 2025 (n=46,000, 42 countries)">
+        <div class="stat-number"><span>$442B</span></div>
+        <div class="stat-label">stolen globally to scams in just 12 months</div>
+      </div>
+      <div class="stat-card" data-source="Source: GASA Global State of Scams 2025 (n=46,000, 42 countries)">
+        <div class="stat-number"><span>13%</span></div>
+        <div class="stat-label">of adults face scam attempts every single day</div>
+      </div>
+      <div class="stat-card" data-source="Source: Identity Theft Resource Center Annual Data Breach Report 2023">
+        <div class="stat-number"><span>3,200+</span></div>
+        <div class="stat-label">US data compromises reported in 2023 — exposing the SSNs and personal data that fuel tax identity fraud</div>
+      </div>
+      </div><!-- end track -->
+    </div><!-- end wrapper -->
+    <div class="carousel-dots"></div>
+  </div>
+</section>
+
+
+<!-- ── Audio ────────────────────────────────────────────────── -->
+<section id="audio">
+  <div class="container">
+
+    <h2>A deeper look at the threats shaping this tax season</h2>
+
+    <div class="audio-section">
+      <div class="audio-meta">
+        <h3>Ghost returns, AI clones, and check washing</h3>
+        <p>F-Secure &middot; 2025</p>
+      </div>
+      <audio controls preload="none">
+        <source src="Assets/Ghost_Returns,_AI_Clones,_and_Check_Washing.m4a" type="audio/mp4">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Threat Landscape ─────────────────────────────────────── -->
+<section id="threats" class="threats-section">
+  <div class="container">
+
+    <h2>How scammers target you during tax season</h2>
+    <p class="section-intro">
+      Criminals exploit the urgency of tax deadlines and the volume of sensitive data in motion.
+      These are the six most active attack types right now.
+    </p>
+
+    <div class="threats-tabs">
+      <div class="threats-nav">
+        <p class="threats-nav-label">Active threats:</p>
+        <button class="threat-nav-item active" data-threat="0">IRS Phishing, Email and Text</button>
+        <button class="threat-nav-item" data-threat="1">Phone Spoofing and Deepfake Calls</button>
+        <button class="threat-nav-item" data-threat="2">Tax Identity Theft</button>
+        <button class="threat-nav-item" data-threat="3">Gift Card Payment Scams</button>
+        <button class="threat-nav-item" data-threat="4">Fake Tax Websites</button>
+        <button class="threat-nav-item" data-threat="5">SMS Scams (Smishing)</button>
+      </div>
+
+      <div class="threats-panel">
+        <div class="threat-content active" data-threat="0">
+          <p>Scammers send AI-generated messages that include your real name and address to appear legitimate. They impersonate the IRS to steal credentials or trick you into clicking malicious links. <strong style="color:var(--fs-navy)">The IRS never initiates contact via email, text, or social media.</strong></p>
+        </div>
+        <div class="threat-content" data-threat="1">
+          <p>Criminals spoof official IRS phone numbers and use deepfake voice technology to impersonate IRS agents. They threaten fines and arrest to pressure financial disclosures or immediate payments. The IRS will never call you to demand payment.</p>
+        </div>
+        <div class="threat-content" data-threat="2">
+          <p>Fraudsters use stolen Social Security numbers, often from prior data breaches, to file a fraudulent return and claim your refund before you do. Resolution can take several years. Filing early is the most direct defense.</p>
+        </div>
+        <div class="threat-content" data-threat="3">
+          <p>Fake IRS agents demand back taxes be paid immediately via Google Play, Apple, or Amazon gift cards. No government agency, ever, accepts gift card payment. Any such request is a scam.</p>
+        </div>
+        <div class="threat-content" data-threat="4">
+          <p>Criminals register convincing lookalike domains, such as <em style="color:var(--fs-blue)">irs.gov.irstaxrefund.online</em>, to harvest your SSN, banking details, and login credentials. Always navigate directly to IRS.gov; never click links in unsolicited messages.</p>
+        </div>
+        <div class="threat-content" data-threat="5">
+          <p>Texts impersonating banks, delivery companies, or the IRS create artificial urgency around refunds, account lockouts, or suspicious activity. These messages are generic, won't use your name, and always contain a suspicious link.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Tips ─────────────────────────────────────────────────── -->
+<section id="tips">
+  <div class="container">
+
+    <h2>8 things to do right now</h2>
+    <p class="section-intro">
+      Most tax season fraud is preventable. These steps address the specific vulnerabilities
+      criminals target between January and April.
+    </p>
+
+    <div class="tips-layout">
+      <div class="tips-bullet-list">
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">01</div>
+          <div class="tip-text">
+            <h3>Get an IRS identity protection PIN</h3>
+            <p>An IP PIN is a six-digit number that prevents anyone else from filing a federal return using your SSN or ITIN. Sign up at IRS.gov, it renews each year. This is the single most direct defense against tax identity theft.</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">02</div>
+          <div class="tip-text">
+            <h3>Know how the IRS actually contacts you</h3>
+            <p>Official IRS contact arrives by <strong style="color:var(--fs-navy);font-weight:700">postal mail only</strong>. The agency will never call, email, text, or message you on social media out of the blue. Any such contact is fraudulent.</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">03</div>
+          <div class="tip-text">
+            <h3>Never click links in unsolicited messages</h3>
+            <p>Stop and think before clicking any link sent to you via email, text, or messaging app. If a message appears to be from your bank or the IRS, go directly to the official website or call the number on their official page, not the one in the message.</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">04</div>
+          <div class="tip-text">
+            <h3>Place a credit freeze or fraud alert</h3>
+            <p>A <strong style="color:var(--fs-navy);font-weight:700">security freeze</strong> prevents new credit lines from being opened in your name. A <strong style="color:var(--fs-navy);font-weight:700">fraud alert</strong> requires creditors to verify your identity before extending credit. Both are free through Equifax, Experian, and TransUnion.</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">05</div>
+          <div class="tip-text">
+            <h3>Use strong, unique passwords + MFA</h3>
+            <p>Create a distinct, complex password for every financial and tax account. Enable multi-factor authentication, preferably via an authenticator app, on all accounts that contain sensitive information.</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">06</div>
+          <div class="tip-text">
+            <h3>Use secure, verified websites only</h3>
+            <p>Only enter tax information on sites with <strong style="color:var(--fs-navy);font-weight:700">https://</strong> in the URL. Type IRS.gov directly into your browser, never click links from emails or texts. Verify that any tax preparer has an IRS Preparer Tax Identification Number (PTIN).</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">07</div>
+          <div class="tip-text">
+            <h3>Monitor your credit report regularly</h3>
+            <p>Review your credit reports for unfamiliar accounts, new inquiries, or changes you didn't authorize. Free weekly reports are available at AnnualCreditReport.com.</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">08</div>
+          <div class="tip-text">
+            <h3>Update your security software</h3>
+            <p>Keep your operating system, antivirus, and anti-malware software current. Outdated software is a primary entry point for credential-stealing malware targeting tax-season data.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips-sticky-image">
+        <img src="Assets/images/On-the-go-Man-on-phone.jpg" alt="8 things to do right now" />
+      </div>
+    </div>
+
+    <div class="quote-banner">
+      <p>
+        The IRS will never initiate contact with you by phone, email, text, or social media.
+        It will not threaten lawsuits or arrest, and it will never demand payment via gift cards.
+        Official contact arrives by mail only.
+      </p>
+      <p class="quote-source">Source: IRS.gov &middot; Confirmed by Morgan Stanley, Yale Cybersecurity and Chubb advisories</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Red Flags ────────────────────────────────────────────── -->
+<section id="red-flags" class="flags-section">
+  <div class="container">
+
+    <h2>Red flags, stop and verify immediately</h2>
+    <p class="section-intro">
+      Scammers rely on panic and urgency to override your judgment. If you encounter any of
+      these, do not respond. Verify through official channels only.
+    </p>
+
+    <div class="flags-grid">
+      <div class="flag-card">
+        <h3>Threats of arrest or immediate legal action</h3>
+        <p>The IRS does not threaten jail time, deportation, or police involvement in initial contact. This is always a scam. Hang up and report it to the Treasury Inspector General at 1-800-366-4484.</p>
+      </div>
+      <div class="flag-card">
+        <h3>Gift card or wire transfer payment demands</h3>
+        <p>No government agency accepts payment in gift cards, cryptocurrency, or wire transfers. These methods are irreversible and untraceable — that's exactly why scammers demand them.</p>
+      </div>
+      <div class="flag-card">
+        <h3>Artificial urgency ("act within 24 hours")</h3>
+        <p>Pressure to respond immediately is a core scam mechanic. Legitimate agencies allow time to respond and always provide written notice before any enforcement action.</p>
+      </div>
+      <div class="flag-card">
+        <h3>Generic messages with no personalization</h3>
+        <p>Greetings like "Dear taxpayer" or "Dear customer" are a strong signal of a bulk phishing attempt. Legitimate messages address you by full name from a verified sender.</p>
+      </div>
+      <div class="flag-card">
+        <h3>Suspicious URLs with extra words or domains</h3>
+        <p>Lookalike URLs such as <em style="color:var(--fs-blue)">irs.gov.irstaxrefund.online</em> are phishing traps. The real domain is always the last part before the first slash. Only use addresses you type directly into your browser.</p>
+      </div>
+      <div class="flag-card">
+        <h3>IRS notices about a return you didn't file</h3>
+        <p>Someone may have used your SSN to file fraudulently. Act immediately: respond to the IRS notice, visit <em style="color:var(--fs-blue)">identitytheft.irs.gov</em>, and request an Identity Protection PIN.</p>
+      </div>
+      <div class="flag-card">
+        <h3>Tax preparer who won't let you review your return</h3>
+        <p>You have the legal right to review and approve your complete return before signing. A preparer who won't show you the full return or promises unusually large refunds is a serious warning sign.</p>
+      </div>
+      <div class="flag-card">
+        <h3>Unsolicited requests for your SSN by phone or email</h3>
+        <p>Legitimate organizations request your SSN through secure, verified channels — never cold calls or unsolicited emails. Do not provide it. Hang up and contact the organization via their official website.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── If Compromised ───────────────────────────────────────── -->
+<section id="compromised">
+  <div class="container">
+
+    <h2>What to do if your identity is compromised</h2>
+    <p class="section-intro">
+      Speed matters. The faster you act, the more damage you can limit.
+      Follow these steps in order.
+    </p>
+
+    <div class="tips-layout">
+      <div class="tips-bullet-list">
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">01</div>
+          <div class="tip-text">
+            <h3>Report to the IRS immediately</h3>
+            <p>Visit <a href="https://www.irs.gov/identity-theft-central" target="_blank" rel="noopener">identitytheft.irs.gov</a> to report tax-related identity theft. The IRS will open an investigation and flag your account to block future fraudulent filings.</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">02</div>
+          <div class="tip-text">
+            <h3>File a report at IdentityTheft.gov</h3>
+            <p>The FTC's <a href="https://www.identitytheft.gov" target="_blank" rel="noopener">IdentityTheft.gov</a> generates a personalized recovery plan and official report you can use with creditors and law enforcement.</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">03</div>
+          <div class="tip-text">
+            <h3>Place a security freeze with all three bureaus</h3>
+            <p>Contact Equifax, Experian, and TransUnion to freeze your credit immediately. This prevents new accounts from being opened in your name while you recover.</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">04</div>
+          <div class="tip-text">
+            <h3>Request an IP PIN from the IRS</h3>
+            <p>Even after a compromise event, you can still obtain an Identity Protection PIN to protect all future filings. Sign up at IRS.gov/IPPIN.</p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">05</div>
+          <div class="tip-text">
+            <h3>Monitor all accounts closely</h3>
+            <p>Review bank statements, credit cards, and credit reports weekly. Set up transaction alerts on all financial accounts. Identity theft effects can surface weeks or months after the initial breach.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips-sticky-image">
+        <img src="Assets/images/On-the-go-woman-browsing-phone-on-train.jpg" alt="What to do if your identity is compromised" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Resources ────────────────────────────────────────────── -->
+<section id="resources">
+  <div class="container">
+
+    <h2>Sources and resources</h2>
+    <p class="section-intro">This guide draws from the following authoritative sources.</p>
+
+    <div class="resources-grid">
+      <a class="resource-link" href="https://www.f-secure.com/en/partners/newsroom/scammers-taking-advantage-of-tax-season-as-filing-deadline-draws-near" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">F-Secure</span>
+          Scammers Taking Advantage of Tax Season
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.f-secure.com/en/articles/gift-card-scams" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">F-Secure</span>
+          Gift Card Scams Guide
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.f-secure.com/us-en/articles/identity-theft-scams-why-do-criminals-want-your-personal-data" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">F-Secure</span>
+          Why Criminals Want Your Personal Data
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.f-secure.com/en/articles/trending-fake-sms-scam-text-messages-you-should-ignore" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">F-Secure</span>
+          Fake SMS Scam Text Messages to Ignore
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://cybersecurity.yale.edu/monthly-tip/march-cybersecurity-awareness-tip-protect-your-identity-during-tax-season" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">Yale Cybersecurity</span>
+          Protect Your Identity During Tax Season
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.staysafeonline.org/articles/cybersecurity-tips-for-tax-season-how-to-protect-your-identity-and-refund" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">National Cybersecurity Alliance</span>
+          Cybersecurity Tips for Tax Season
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.morganstanley.com/articles/tax-season-cybersecurity-tips" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">Morgan Stanley</span>
+          Tax Season Cybersecurity Tips
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.chubb.com/us-en/individuals-families/resources/9-tips-to-help-protect-your-identity-during-tax-season.html" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">Chubb</span>
+          9 Tips to Protect Your Identity This Tax Season
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.allstate.com/resources/identity-protection/tax-season" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">Allstate</span>
+          Identity Protection During Tax Season
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://blog.checkpoint.com/research/tax-season-scams-how-to-protect-yourself-from-cyber-security-threats/" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">Check Point Research</span>
+          Tax Season Scams: Cybersecurity Threats
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.wbay.com/2026/01/29/identity-thieves-take-advantage-tax-season/" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">WBAY News</span>
+          Identity Thieves Take Advantage of Tax Season (2026)
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.youtube.com/watch?v=Wrfgj7pvDJY" target="_blank" rel="noopener">
+        <span class="r-icon">▶</span>
+        <div>
+          <span class="r-source">YouTube</span>
+          Tax Season Scam Awareness Video
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.ftc.gov/reports/consumer-sentinel-network-data-book-2024" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">FTC</span>
+          Consumer Sentinel Network Data Book 2024
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://cybersecuritynews.com" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">CyberSecurityNews</span>
+          IRS-Themed Phishing Domains — Broadcom/Symantec Data (Feb 2025)
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://gbhackers.com" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">GBHackers</span>
+          IRS Typosquatter and Malicious Domain Activity (Feb 2025)
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">FTC</span>
+          Top Text Scams of 2024 (April 2025)
+        </div>
+      </a>
+
+      <a class="resource-link" href="https://www.gasa.org/research" target="_blank" rel="noopener">
+        <span class="r-icon">🔗</span>
+        <div>
+          <span class="r-source">GASA</span>
+          Global State of Scams 2025 (n=46,000, 42 countries)
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Footer ───────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo-block">
+      <svg style="height:24px;width:auto" viewBox="0 0 866 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_footer)">
+          <path d="M66.67 66.67H133.34V0H66.67C29.85 0 0 29.85 0 66.67V200H66.67V66.67Z" fill="#003CFF"/>
+          <path d="M75 133.33H133.33V75C101.11 75 75 101.12 75 133.33Z" fill="#003CFF"/>
+          <path d="M218.6 33.28H269.61V55.4H223.25V75H269.61V94.59H223.25V133.33H200V51.88C200 41.17 207.89 33.28 218.6 33.28Z" fill="white"/>
+          <path d="M330.22 75H283.86V94.59H330.22V75Z" fill="white"/>
+          <path d="M381.14 50.61C370.99 50.61 366.62 56.39 366.62 62.02C366.62 68.64 373.38 70.9 386.49 74.98C389.45 75.97 392.13 76.53 394.8 77.52C411.15 83.16 421.86 89.92 421.86 106.69C421.86 124.73 403.96 135.3 382.83 135.3C361.7 135.3 341.12 123.04 341.12 101.2H363.95C363.95 109.09 372.83 115.57 382.83 115.57C392.83 115.57 399.32 111.91 399.32 106.55C399.32 100.35 392.13 98.52 384.1 95.7C379.45 94.29 374.66 92.88 370.71 91.33C352.67 84.28 344.08 75.55 344.08 62.02C344.08 43.84 361.84 31.3 382.13 31.3C403.55 31.3 416.8 45.11 419.33 62.02H396.5C394.53 54.97 388.47 50.61 381.14 50.61Z" fill="white"/>
+          <path d="M474 135.31C451.74 135.31 433.13 117.41 433.13 94.58C433.13 71.75 451.73 53.85 474 53.85C493.59 53.85 514.16 71.61 514.16 96.69V100.78H454.27C456.81 111.07 464.56 116.99 474 116.99C482.03 116.99 487.81 113.75 490.49 109.66H511.91C507.4 124.46 491.2 135.31 474 135.31ZM492.18 86.83C489.64 77.67 482.32 72.31 474 72.31C465.68 72.31 457.37 77.1 454.41 86.83H492.18Z" fill="white"/>
+          <path d="M566.59 135.31C543.2 135.31 525.86 117.13 525.86 94.02C525.86 70.91 543.19 53.86 566.59 53.86C588.43 53.86 603.37 69.92 606.33 87.82H585.33C582.37 78.94 575.32 73.45 566.59 73.45C554.89 73.45 546.72 81.62 546.72 94.03C546.72 106.44 554.89 115.59 566.59 115.59C576.03 115.59 582.51 111.36 585.33 103.05H606.19C603.37 121.65 588.58 135.32 566.59 135.32V135.31Z" fill="white"/>
+          <path d="M655.55 135.31C632.02 135.31 618.77 122.49 618.77 99.38V55.4H640.33V99.37C640.33 109.8 645.83 115.58 655.55 115.58C665.27 115.58 670.91 109.8 670.91 99.37V55.4H692.47V99.37C692.47 122.48 679.22 135.3 655.55 135.3V135.31Z" fill="white"/>
+          <path d="M724.55 55.4H759.78V75H727.79V133.33H706.65V73.44C706.65 62.87 714.12 55.4 724.55 55.4Z" fill="white"/>
+          <path d="M807.84 135.31C785.57 135.31 766.97 117.41 766.97 94.58C766.97 71.75 785.57 53.85 807.84 53.85C827.43 53.85 848 71.61 848 96.69V100.78H788.11C790.65 111.07 798.4 116.99 807.84 116.99C815.87 116.99 821.65 113.75 824.33 109.66H845.75C841.24 124.46 825.03 135.31 807.84 135.31ZM826.02 86.83C823.48 77.67 816.16 72.31 807.84 72.31C799.52 72.31 791.21 77.1 788.25 86.83H826.02Z" fill="white"/>
+          <path d="M855.09 130.74H853.57V121.49H857.08C858.2 121.49 859.04 121.7 859.6 122.12C860.17 122.54 860.45 123.22 860.45 124.15C860.45 124.98 860.22 125.59 859.76 125.98C859.3 126.37 858.72 126.6 858.04 126.67L860.63 130.74H858.91L856.52 126.79H855.09V130.74ZM856.79 125.49C857.07 125.49 857.34 125.48 857.61 125.46C857.87 125.44 858.1 125.37 858.29 125.27C858.48 125.17 858.64 125.02 858.76 124.83C858.88 124.64 858.94 124.38 858.94 124.04C858.94 123.76 858.88 123.53 858.75 123.37C858.62 123.21 858.46 123.08 858.27 122.99C858.08 122.9 857.86 122.84 857.62 122.82C857.38 122.8 857.15 122.79 856.93 122.79H855.1V125.49H856.8H856.79Z" fill="white"/>
+          <path d="M856.81 118.48C861.02 118.48 864.45 121.91 864.45 126.12C864.45 130.33 861.02 133.76 856.81 133.76C852.6 133.76 849.17 130.33 849.17 126.12C849.17 121.91 852.6 118.48 856.81 118.48ZM856.81 116.93C851.74 116.93 847.62 121.04 847.62 126.12C847.62 131.2 851.73 135.31 856.81 135.31C861.89 135.31 866 131.2 866 126.12C866 121.04 861.89 116.93 856.81 116.93Z" fill="white"/>
+        </g>
+        <defs><clipPath id="clip0_footer"><rect width="866" height="200" fill="white"/></clipPath></defs>
+      </svg>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 F-Secure Corporation. All rights reserved.</p>
+    <p>Tax Season Security Guide &middot; For educational purposes. All source links above.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var wrapper = document.querySelector('.stats-carousel-wrapper');
+  var track   = document.querySelector('.stats-carousel-track');
+  var dotsEl  = document.querySelector('.carousel-dots');
+  if (!wrapper || !track || !dotsEl) return;
+
+  var cards   = Array.from(track.children);
+  var GAP     = 18;
+  var current = 0;
+  var perView = 3;
+  var pages   = 1;
+  var timer;
+
+  function getPerView() {
+    return window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
+  }
+
+  function layout() {
+    perView = getPerView();
+    var ww = wrapper.offsetWidth;
+    var cardW = (ww - GAP * (perView - 1)) / perView;
+    cards.forEach(function (c) { c.style.width = cardW + 'px'; });
+    pages = Math.ceil(cards.length / perView);
+
+    dotsEl.innerHTML = '';
+    for (var i = 0; i < pages; i++) {
+      var dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      (function (idx) {
+        dot.addEventListener('click', function () { goTo(idx); resetTimer(); });
+      }(i));
+      dotsEl.appendChild(dot);
+    }
+
+    if (current >= pages) current = 0;
+    goTo(current, false);
+  }
+
+  function goTo(page, animate) {
+    if (animate === false) track.style.transition = 'none';
+    current = page;
+    var ww = wrapper.offsetWidth;
+    var cardW = (ww - GAP * (perView - 1)) / perView;
+    var offset = current * perView * (cardW + GAP);
+    track.style.transform = 'translateX(-' + offset + 'px)';
+    if (animate === false) {
+      track.offsetHeight;
+      track.style.transition = '';
+    }
+    dotsEl.querySelectorAll('.carousel-dot').forEach(function (d, i) {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  function next() { goTo((current + 1) % pages); }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(next, 4000);
+  }
+
+  layout();
+  resetTimer();
+
+  wrapper.addEventListener('mouseenter', function () { clearInterval(timer); });
+  wrapper.addEventListener('mouseleave', resetTimer);
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 150);
+  });
+}());
+
+// Threats tabs
+(function () {
+  var navItems = document.querySelectorAll('.threat-nav-item');
+  var panels   = document.querySelectorAll('.threat-content');
+  navItems.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      navItems.forEach(function (b) { b.classList.remove('active'); });
+      panels.forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelector('.threat-content[data-threat="' + btn.dataset.threat + '"]').classList.add('active');
+    });
+  });
+}());
+
+</script>
+</body>
+</html>
