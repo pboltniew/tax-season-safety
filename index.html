@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stay Safe This Tax Season | F-Secure</title>
+  <title>Stay Safe This 2027 Tax Season | F-Secure</title>
   <link rel="icon" type="image/png" href="Assets/images/favicon.png" />
   <style>
     /* ── Fonts ────────────────────────────────────────────── */
@@ -68,7 +68,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* F-Secure brand colors — matches f-secure.com */
+      /* F-Secure brand colors: matches f-secure.com */
       --fs-blue:        #003CFF;
       --fs-navy:        #0A1E3C;
       --fs-charcoal:    #001423;
@@ -336,7 +336,11 @@
     }
 
     #stats h2 {
-      margin-bottom: 40px;
+      margin-bottom: 12px;
+    }
+
+    #stats .section-intro {
+      margin-bottom: 32px;
     }
 
     /* Stats carousel */
@@ -600,45 +604,94 @@
     }
 
     /* ── Red Flags ────────────────────────────────────────── */
-    .flags-section {
-      background: var(--bg-alt);
-    }
-
-    #red-flags h2,
-    #red-flags .section-intro {
-      text-align: center;
-    }
-
-    #red-flags .section-intro {
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .flags-grid {
+    .stage {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+    }
+    .stage:first-of-type { border-top: none; padding-top: 0; }
+
+    .stage-head { position: relative; }
+    .stage-step {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-3); margin-bottom: 10px;
+    }
+    .stage-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--fs-blue); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .stage-icon svg { width: 22px; height: 22px; }
+    .stage-head h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.25; margin-bottom: 8px; }
+    .stage-head p { font-size: 0.85rem; color: var(--text-2); }
+
+    .stage-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 16px;
     }
 
-    .flag-card {
+    .flag {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
-      padding: 20px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
+    .flag h4 { font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
 
-    .flag-card h3 {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-1);
-      margin-bottom: 10px;
-      line-height: 1.35;
-    }
-
-    .flag-card p {
+    .flag-example {
+      background: #F3F5F9;
+      border-left: 3px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
       font-size: 0.8rem;
       color: var(--text-2);
-      line-height: 1.6;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .flag-example .ex-label {
+      display: block;
+      font-style: normal;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+
+    .flag-action {
+      margin-top: auto;
+      display: flex; gap: 8px; align-items: flex-start;
+      font-size: 0.84rem; font-weight: 600; color: var(--fs-blue); line-height: 1.45;
+    }
+    .flag-action svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; }
+    .flag-action span { color: var(--fs-navy); font-weight: 500; }
+    .flag-action b { color: var(--fs-blue); font-weight: 700; }
+
+    .stage-link {
+      margin-top: 14px; font-size: 0.82rem; font-weight: 600;
+    }
+
+    .flags-section { background: var(--bg-alt); }
+
+    #red-flags h2,
+    #red-flags .section-intro { text-align: center; }
+
+    #red-flags .section-intro { margin-left: auto; margin-right: auto; }
+
+    @media (max-width: 860px) {
+      .stage { grid-template-columns: 1fr; gap: 18px; }
+      .stage-head { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: start; }
+      .stage-icon { grid-row: span 3; margin-bottom: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .stage-cards { grid-template-columns: 1fr; }
     }
 
     /* ── If compromised ───────────────────────────────────── */
@@ -712,37 +765,102 @@
       letter-spacing: 0.01em;
     }
 
-    /* ── Resources ────────────────────────────────────────── */
-    .resources-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 12px;
-    }
-
-    .resource-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      color: var(--text-2);
-      font-size: 0.85rem;
-    }
-
-    .resource-link:hover {
-      color: var(--text-1);
-      text-decoration: none;
-    }
-
-    .resource-link .r-icon { font-size: 16px; flex-shrink: 0; color: var(--fs-blue); }
-
-    .resource-link .r-source {
-      font-size: 10px;
+    /* ── Sources (footnotes) ─────────────────────────────── */
+    sup.cite {
+      font-size: 0.62em;
       font-weight: 700;
+      line-height: 0;
+      margin-left: 1px;
+      white-space: nowrap;
+    }
+
+    sup.cite a { color: var(--fs-blue); }
+    sup.cite a:hover { text-decoration: underline; }
+
+    #resources {
+      padding: 40px 0 48px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    #resources h2 {
+      font-size: 0.8rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 14px;
+    }
+
+    .footnotes {
+      list-style: none;
+      counter-reset: fn;
+      columns: 2;
+      column-gap: 48px;
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .footnotes li {
+      counter-increment: fn;
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 6px;
+      break-inside: avoid;
+      scroll-margin-top: 130px;
+    }
+
+    .footnotes li::before {
+      content: counter(fn);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
       color: var(--fs-blue);
-      display: block;
-      margin-bottom: 2px;
+    }
+
+    .footnotes li:target { background: rgba(0, 60, 255, 0.06); border-radius: 4px; }
+
+    .footnotes a.fn-url {
+      color: var(--fs-blue);
+      overflow-wrap: anywhere;
+    }
+
+    .footnotes a.fn-url:hover { text-decoration: underline; }
+
+    .further-reading {
+      margin-top: 18px;
+      font-size: 0.72rem;
+      line-height: 1.7;
+      color: var(--text-3);
+    }
+
+    .further-reading strong { color: var(--text-2); font-weight: 700; }
+    .further-reading a { color: var(--text-2); }
+
+    .sources-details summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 4px 0;
+    }
+    .sources-details summary::-webkit-details-marker { display: none; }
+    .sources-details summary h2 { margin-bottom: 0; }
+    .sources-details summary::after {
+      content: '+';
+      font-weight: 700;
+      color: var(--fs-blue);
+      margin-left: auto;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .sources-details[open] summary::after { content: '\2212'; }
+    .sources-details[open] summary { margin-bottom: 14px; }
+    .sources-count { font-size: 0.75rem; color: var(--text-3); }
+    .sources-details summary:hover .sources-count { color: var(--fs-blue); }
+
+    @media (max-width: 700px) {
+      .footnotes { columns: 1; }
     }
 
     /* ── CTA Banner ───────────────────────────────────────── */
@@ -877,6 +995,22 @@
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+    @media (max-width: 768px) {
+      .breadcrumb-inner { padding: 0 8px; }
+      .nav-links {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        max-width: 100%;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-link { padding: 6px 10px; }
+      .hero .container { flex-direction: column; align-items: stretch; gap: 36px; }
+      .hero-image { flex: 0 0 auto; width: 100%; max-width: 420px; margin: 0 auto; }
+      .hero-sub { margin-bottom: 0; }
+      #audio h2 { padding: 0; }
+    }
+
     @media (max-width: 640px) {
       section { padding: 56px 0; }
       .hero { padding: 64px 0 52px; }
@@ -926,7 +1060,7 @@
       <a class="nav-link" href="#tips">Protect Yourself</a>
       <a class="nav-link" href="#red-flags">Red Flags</a>
       <a class="nav-link" href="#compromised">If Targeted</a>
-      <a class="nav-link" href="#resources">Resources</a>
+      <a class="nav-link" href="#resources">Sources</a>
     </div>
   </div>
 </div>
@@ -935,11 +1069,9 @@
 <section class="hero">
   <div class="container">
     <div class="hero-content">
-      <p class="hero-eyebrow">Cybersecurity Awareness · Tax Season 2026</p>
       <h1>Scammers work hardest <em>while you file your taxes.</em></h1>
       <p class="hero-sub">
-        Tax season is peak season for identity thieves, phishing attacks, and fraud.
-        Here's what they're doing, and exactly how to stop them.
+        Filing season is busy season for identity thieves and tax scammers. Learn the tricks they're using in 2027, and the steps that keep your refund and your identity safe.
       </p>
     </div>
     <div class="hero-image">
@@ -952,44 +1084,57 @@
 <section id="stats">
   <div class="container">
 
-    <h2>Threats by the numbers</h2>
+    <h2>Scams by the numbers</h2>
+    <p class="section-intro">The latest data on the scams Americans face, starting with the ones aimed at filers.</p>
     <div class="stats-carousel-wrapper">
       <div class="stats-carousel-track">
+      <div class="stat-card" data-source="Source: Broadcom/Symantec Security Center, via CyberSecurityNews.com &amp; GBHackers (Feb 2025)">
+        <div class="stat-number"><span>3,500+</span></div>
+        <div class="stat-label">IRS and tax-themed phishing and malicious websites identified in January 2025 alone</div>
+      </div>
+      <div class="stat-card" data-source="Source: F-Secure US Scam Intelligence &amp; Impacts Report 2026 (US Consumer Market Survey, n=1,000)">
+        <div class="stat-number"><span>69%</span></div>
+        <div class="stat-label">of US consumers face scam attempts at least monthly, and 48% every week</div>
+      </div>
+      <div class="stat-card" data-source="Source: F-Secure US Scam Intelligence &amp; Impacts Report 2026 (US Consumer Market Survey, n=1,000)">
+        <div class="stat-number"><span>57%</span></div>
+        <div class="stat-label">of US scam victims lost money in 2026, more than triple the 17% in 2025</div>
+      </div>
+      <div class="stat-card" data-source="Source: F-Secure US Scam Intelligence &amp; Impacts Report 2026 (US Consumer Market Survey, n=1,000)">
+        <div class="stat-number"><span>31%</span></div>
+        <div class="stat-label">of US scam attempts are fake invoice or debt scams, nearly four times the 8% seen in 2025</div>
+      </div>
+      <div class="stat-card" data-source="Source: F-Secure US Scam Intelligence &amp; Impacts Report 2026 (US Consumer Market Survey, n=1,000)">
+        <div class="stat-number"><span>22%</span></div>
+        <div class="stat-label">of US scam victims fell for banking or payment scams, the most successful scam type</div>
+      </div>
+      <div class="stat-card" data-source="Source: F-Secure US Scam Intelligence &amp; Impacts Report 2026 (US Consumer Market Survey, n=1,000)">
+        <div class="stat-number"><span>1 in 7</span></div>
+        <div class="stat-label">Americans fell victim to a scam in the past year</div>
+      </div>
       <div class="stat-card" data-source="Source: FTC Consumer Sentinel Network Data Book 2024">
         <div class="stat-number"><span>$12.5B+</span></div>
         <div class="stat-label">lost to fraud in the US in 2024, a 25% increase over 2023, with 1.1 million identity theft reports</div>
       </div>
-      <div class="stat-card" data-source="Source: Broadcom/Symantec Security Center, via CyberSecurityNews.com & GBHackers (Feb 2025)">
-        <div class="stat-number"><span>3,500+</span></div>
-        <div class="stat-label">IRS/tax-themed phishing and malicious domains identified in January 2025 alone</div>
-      </div>
-      <div class="stat-card" data-source="Source: FTC — Top Text Scams of 2024 (April 2025), ftc.gov">
+      <div class="stat-card" data-source="Source: FTC, Top Text Scams of 2024 (April 2025), ftc.gov">
         <div class="stat-number"><span>$470M</span></div>
         <div class="stat-label">lost to text scams in 2024, up nearly $100M from 2023 and 5x the 2020 total</div>
       </div>
-      <div class="stat-card" data-source="Source: GASA Global State of Scams 2025 (n=46,000, 42 countries)">
-        <div class="stat-number"><span>64%</span></div>
-        <div class="stat-label">of scams succeed within 24 hours of first contact, with 47% happening within minutes</div>
+      <div class="stat-card" data-source="Source: GASA State of Scams USA 2026 (n=3,110 US adults, fieldwork Mar to Apr 2026)">
+        <div class="stat-number"><span>$37.3B</span></div>
+        <div class="stat-label">estimated lost to scams by US adults in 12 months, an average of $1,541 per victim</div>
       </div>
-      <div class="stat-card" data-source="Source: GASA Global State of Scams 2025 (n=46,000, 42 countries)">
-        <div class="stat-number"><span>53%</span></div>
-        <div class="stat-label">of scams are delivered via phone calls; SMS follows at 51%, the two dominant channels for IRS impersonation</div>
+      <div class="stat-card" data-source="Source: GASA State of Scams USA 2026 (n=3,110 US adults, fieldwork Mar to Apr 2026)">
+        <div class="stat-number"><span>66%</span></div>
+        <div class="stat-label">of US scam victims had to be told they were scammed, up from 45% a year earlier, as scams feel more convincing</div>
       </div>
-      <div class="stat-card" data-source="Source: GASA Global State of Scams 2025 (n=46,000, 42 countries)">
-        <div class="stat-number"><span>70%</span></div>
-        <div class="stat-label">of scam victims never report the incident — they don't know who can help them</div>
+      <div class="stat-card" data-source="Source: GASA State of Scams USA 2026 (n=3,110 US adults, fieldwork Mar to Apr 2026)">
+        <div class="stat-number"><span>55%</span></div>
+        <div class="stat-label">of US scam encounters came by phone call, and the same share by email and by text, the channels IRS impersonators rely on</div>
       </div>
-      <div class="stat-card" data-source="Source: GASA Global State of Scams 2025 (n=46,000, 42 countries)">
-        <div class="stat-number"><span>$442B</span></div>
-        <div class="stat-label">stolen globally to scams in just 12 months</div>
-      </div>
-      <div class="stat-card" data-source="Source: GASA Global State of Scams 2025 (n=46,000, 42 countries)">
-        <div class="stat-number"><span>13%</span></div>
-        <div class="stat-label">of adults face scam attempts every single day</div>
-      </div>
-      <div class="stat-card" data-source="Source: Identity Theft Resource Center Annual Data Breach Report 2023">
-        <div class="stat-number"><span>3,200+</span></div>
-        <div class="stat-label">US data compromises reported in 2023 — exposing the SSNs and personal data that fuel tax identity fraud</div>
+      <div class="stat-card" data-source="Source: GASA State of Scams USA 2026 (n=3,110 US adults, fieldwork Mar to Apr 2026)">
+        <div class="stat-number"><span>44%</span></div>
+        <div class="stat-label">of Americans who encountered a scam faced an identity theft scam, one of the top three types people engage with</div>
       </div>
       </div><!-- end track -->
     </div><!-- end wrapper -->
@@ -1002,7 +1147,7 @@
 <section id="audio">
   <div class="container">
 
-    <h2>A deeper look at the threats shaping this tax season</h2>
+    <h2>Listen: the scams to watch this tax season</h2>
 
     <div class="audio-section">
       <div class="audio-meta">
@@ -1024,39 +1169,39 @@
 
     <h2>How scammers target you during tax season</h2>
     <p class="section-intro">
-      Criminals exploit the urgency of tax deadlines and the volume of sensitive data in motion.
-      These are the six most active attack types right now.
+      Tax deadlines create pressure, and filing puts a lot of personal data in motion. These are the scams built to take advantage of both.
     </p>
 
     <div class="threats-tabs">
       <div class="threats-nav">
-        <p class="threats-nav-label">Active threats:</p>
-        <button class="threat-nav-item active" data-threat="0">IRS Phishing, Email and Text</button>
-        <button class="threat-nav-item" data-threat="1">Phone Spoofing and Deepfake Calls</button>
-        <button class="threat-nav-item" data-threat="2">Tax Identity Theft</button>
-        <button class="threat-nav-item" data-threat="3">Gift Card Payment Scams</button>
-        <button class="threat-nav-item" data-threat="4">Fake Tax Websites</button>
-        <button class="threat-nav-item" data-threat="5">SMS Scams (Smishing)</button>
+        <p class="threats-nav-label">Scam types</p>
+        <button class="threat-nav-item active" data-threat="0">IRS phishing emails and texts</button>
+        <button class="threat-nav-item" data-threat="1">Phone spoofing and AI voice calls</button>
+        <button class="threat-nav-item" data-threat="2">Tax identity theft</button>
+        <button class="threat-nav-item" data-threat="3">Gift card payment scams</button>
+        <button class="threat-nav-item" data-threat="4">Fake tax websites</button>
+        <button class="threat-nav-item" data-threat="5">Scam texts (smishing)</button>
       </div>
 
       <div class="threats-panel">
         <div class="threat-content active" data-threat="0">
-          <p>Scammers send AI-generated messages that include your real name and address to appear legitimate. They impersonate the IRS to steal credentials or trick you into clicking malicious links. <strong style="color:var(--fs-navy)">The IRS never initiates contact via email, text, or social media.</strong></p>
+          <p>Scam emails and texts often include your real name and address, so they look legitimate. They pose as the IRS to steal your logins or get you to click a malicious link. One common version says your refund has been "processed" or "approved", then asks for your Social Security and bank account numbers to "verify your identity."<sup class="cite"><a href="#src-7">7</a></sup></p>
+          <p style="margin-top:12px"><strong style="color:var(--fs-navy)">The IRS and state tax offices don't reach out by email, text or social media to ask for information.</strong><sup class="cite"><a href="#src-7">7</a></sup> To check on a refund, go to IRS.gov or <a href="https://www.usa.gov/check-tax-status" target="_blank" rel="noopener">USA.gov</a> yourself, never through a link in a message.</p>
         </div>
         <div class="threat-content" data-threat="1">
-          <p>Criminals spoof official IRS phone numbers and use deepfake voice technology to impersonate IRS agents. They threaten fines and arrest to pressure financial disclosures or immediate payments. The IRS will never call you to demand payment.</p>
+          <p>Scammers spoof caller ID and use robocalls and AI-generated voices to pose as IRS agents.<sup class="cite"><a href="#src-12">12</a></sup> They threaten fines or arrest to pressure you into sharing details or paying on the spot.<sup class="cite"><a href="#src-14">14</a></sup> The IRS won't call you to demand payment.<sup class="cite"><a href="#src-10">10</a>,<a href="#src-12">12</a></sup></p>
         </div>
         <div class="threat-content" data-threat="2">
-          <p>Fraudsters use stolen Social Security numbers, often from prior data breaches, to file a fraudulent return and claim your refund before you do. Resolution can take several years. Filing early is the most direct defense.</p>
+          <p>Fraudsters use stolen Social Security numbers, often from earlier data breaches, to file a return in your name and collect your refund before you do. Many people only find out when the IRS rejects their real e-filed return as a duplicate.<sup class="cite"><a href="#src-10">10</a></sup> Filing early and getting an IRS Identity Protection PIN are your best defenses.<sup class="cite"><a href="#src-8">8</a></sup></p>
         </div>
         <div class="threat-content" data-threat="3">
-          <p>Fake IRS agents demand back taxes be paid immediately via Google Play, Apple, or Amazon gift cards. No government agency, ever, accepts gift card payment. Any such request is a scam.</p>
+          <p>Fake IRS agents demand back taxes right away, paid in Google Play, Apple or Amazon gift cards. No government agency accepts gift cards, so any request like this is a scam.<sup class="cite"><a href="#src-10">10</a></sup> Gift card payments are still common: 14% of US victims who lost money to a scam paid this way.<sup class="cite"><a href="#src-4">4</a></sup></p>
         </div>
         <div class="threat-content" data-threat="4">
-          <p>Criminals register convincing lookalike domains, such as <em style="color:var(--fs-blue)">irs.gov.irstaxrefund.online</em>, to harvest your SSN, banking details, and login credentials. Always navigate directly to IRS.gov; never click links in unsolicited messages.</p>
+          <p>Scammers set up lookalike sites, such as <em style="color:var(--fs-blue)">irs.gov.irstaxrefund.online</em>,<sup class="cite"><a href="#src-13">13</a></sup> that copy the IRS website to collect your personal and financial information.<sup class="cite"><a href="#src-12">12</a>,<a href="#src-13">13</a></sup> Go to IRS.gov yourself, and don't click links in unsolicited messages.<sup class="cite"><a href="#src-12">12</a>,<a href="#src-14">14</a></sup></p>
         </div>
         <div class="threat-content" data-threat="5">
-          <p>Texts impersonating banks, delivery companies, or the IRS create artificial urgency around refunds, account lockouts, or suspicious activity. These messages are generic, won't use your name, and always contain a suspicious link.</p>
+          <p>Texts posing as your bank, a delivery company or the IRS invent urgency around a refund, a locked account or suspicious activity, then push you to tap a link. Don't reply or tap it. Use your phone's "report junk" option or forward the text to <strong style="color:var(--fs-navy)">7726 (SPAM)</strong><sup class="cite"><a href="#src-7">7</a></sup>, then delete it.</p>
         </div>
       </div>
     </div>
@@ -1067,10 +1212,10 @@
 <section id="tips">
   <div class="container">
 
-    <h2>8 things to do right now</h2>
+    <h2>8 steps to take before you file</h2>
     <p class="section-intro">
-      Most tax season fraud is preventable. These steps address the specific vulnerabilities
-      criminals target between January and April.
+      W-2s and 1099s arrive by January 31, and scammers time their campaigns to match.
+      A few steps now make you a much harder target.
     </p>
 
     <div class="tips-layout">
@@ -1078,57 +1223,57 @@
         <div class="tips-bullet-item">
           <div class="tip-num-badge">01</div>
           <div class="tip-text">
-            <h3>Get an IRS identity protection PIN</h3>
-            <p>An IP PIN is a six-digit number that prevents anyone else from filing a federal return using your SSN or ITIN. Sign up at IRS.gov, it renews each year. This is the single most direct defense against tax identity theft.</p>
+            <h3>Get an IRS Identity Protection PIN</h3>
+            <p>An IP PIN is a 6-digit number that stops anyone else from filing a federal return with your SSN or ITIN. Get one through your IRS Online Account at <a href="https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin" target="_blank" rel="noopener">IRS.gov/IPPIN</a>. You get a new one each year.<sup class="cite"><a href="#src-8">8</a>,<a href="#src-9">9</a>,<a href="#src-11">11</a></sup></p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">02</div>
           <div class="tip-text">
-            <h3>Know how the IRS actually contacts you</h3>
-            <p>Official IRS contact arrives by <strong style="color:var(--fs-navy);font-weight:700">postal mail only</strong>. The agency will never call, email, text, or message you on social media out of the blue. Any such contact is fraudulent.</p>
+            <h3>Know how the IRS contacts you</h3>
+            <p>The IRS usually starts with a <strong style="color:var(--fs-navy);font-weight:700">letter in the mail</strong>. It doesn't make first contact by email, text or social media, and it won't call to demand payment or threaten arrest. If you're unsure, check through IRS.gov or your IRS Online Account instead of using the contact details in the message.<sup class="cite"><a href="#src-8">8</a>,<a href="#src-9">9</a></sup></p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">03</div>
           <div class="tip-text">
-            <h3>Never click links in unsolicited messages</h3>
-            <p>Stop and think before clicking any link sent to you via email, text, or messaging app. If a message appears to be from your bank or the IRS, go directly to the official website or call the number on their official page, not the one in the message.</p>
+            <h3>Pause. Verify. Report.</h3>
+            <p><strong style="color:var(--fs-navy);font-weight:700">Pause</strong>: don't reply, click links, open attachments, or share personal or tax information. <strong style="color:var(--fs-navy);font-weight:700">Verify</strong>: confirm the request through a trusted source such as IRS.gov or your tax professional.<sup class="cite"><a href="#src-8">8</a></sup></p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">04</div>
           <div class="tip-text">
             <h3>Place a credit freeze or fraud alert</h3>
-            <p>A <strong style="color:var(--fs-navy);font-weight:700">security freeze</strong> prevents new credit lines from being opened in your name. A <strong style="color:var(--fs-navy);font-weight:700">fraud alert</strong> requires creditors to verify your identity before extending credit. Both are free through Equifax, Experian, and TransUnion.</p>
+            <p>A <strong style="color:var(--fs-navy);font-weight:700">security freeze</strong> stops new credit accounts from being opened in your name. A <strong style="color:var(--fs-navy);font-weight:700">fraud alert</strong> means lenders must verify your identity before giving you credit. Both are free. Place a freeze with each of Equifax, Experian and TransUnion. A fraud alert placed with one bureau is shared with the other two.<sup class="cite"><a href="#src-15">15</a></sup></p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">05</div>
           <div class="tip-text">
-            <h3>Use strong, unique passwords + MFA</h3>
-            <p>Create a distinct, complex password for every financial and tax account. Enable multi-factor authentication, preferably via an authenticator app, on all accounts that contain sensitive information.</p>
+            <h3>Use unique passwords and multi-factor authentication</h3>
+            <p>Give every financial and tax account its own strong password. Turn on multi-factor authentication, ideally with an authenticator app, for your IRS Online Account, tax software and bank accounts.<sup class="cite"><a href="#src-9">9</a></sup></p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">06</div>
           <div class="tip-text">
-            <h3>Use secure, verified websites only</h3>
-            <p>Only enter tax information on sites with <strong style="color:var(--fs-navy);font-weight:700">https://</strong> in the URL. Type IRS.gov directly into your browser, never click links from emails or texts. Verify that any tax preparer has an IRS Preparer Tax Identification Number (PTIN).</p>
+            <h3>Share tax details only on secure sites</h3>
+            <p>Look for <strong style="color:var(--fs-navy);font-weight:700">https://</strong> in the address and, on government sites, .gov. Lookalike sites can use https too, so check both.<sup class="cite"><a href="#src-14">14</a></sup> Make sure any tax preparer has an IRS Preparer Tax Identification Number (PTIN)<sup class="cite"><a href="#src-18">18</a></sup> and ask how they protect client data. Send W-2s and 1099s through an encrypted portal, never as regular email attachments.<sup class="cite"><a href="#src-9">9</a>,<a href="#src-10">10</a></sup></p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">07</div>
           <div class="tip-text">
-            <h3>Monitor your credit report regularly</h3>
-            <p>Review your credit reports for unfamiliar accounts, new inquiries, or changes you didn't authorize. Free weekly reports are available at AnnualCreditReport.com.</p>
+            <h3>Check your credit reports</h3>
+            <p>Look for accounts, inquiries or changes you don't recognize.<sup class="cite"><a href="#src-10">10</a></sup> You can check each bureau's report free every week at AnnualCreditReport.com.<sup class="cite"><a href="#src-21">21</a></sup></p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">08</div>
           <div class="tip-text">
-            <h3>Update your security software</h3>
-            <p>Keep your operating system, antivirus, and anti-malware software current. Outdated software is a primary entry point for credential-stealing malware targeting tax-season data.</p>
+            <h3>Keep your devices updated</h3>
+            <p>Keep your operating system and security software up to date.<sup class="cite"><a href="#src-8">8</a></sup> Turn on automatic updates so security fixes install as soon as they're released.<sup class="cite"><a href="#src-17">17</a>,<a href="#src-23">23</a>,<a href="#src-24">24</a></sup></p>
           </div>
         </div>
       </div>
@@ -1140,11 +1285,10 @@
 
     <div class="quote-banner">
       <p>
-        The IRS will never initiate contact with you by phone, email, text, or social media.
-        It will not threaten lawsuits or arrest, and it will never demand payment via gift cards.
-        Official contact arrives by mail only.
+        The IRS and state tax offices don't make first contact by email, text or social media to ask for
+        personal or financial information. The IRS won't threaten arrest, and no government agency accepts
+        gift cards. If something feels off, pause, check through IRS.gov and report it.<sup class="cite"><a href="#src-7">7</a>,<a href="#src-8">8</a>,<a href="#src-9">9</a>,<a href="#src-10">10</a></sup>
       </p>
-      <p class="quote-source">Source: IRS.gov &middot; Confirmed by Morgan Stanley, Yale Cybersecurity and Chubb advisories</p>
     </div>
   </div>
 </section>
@@ -1154,46 +1298,88 @@
 <section id="red-flags" class="flags-section">
   <div class="container">
 
-    <h2>Red flags, stop and verify immediately</h2>
+    <h2>Red flags: stop and verify</h2>
     <p class="section-intro">
-      Scammers rely on panic and urgency to override your judgment. If you encounter any of
-      these, do not respond. Verify through official channels only.
+      Tax scams follow a pattern. Spot it early, and you can stop it before it costs you.
     </p>
 
-    <div class="flags-grid">
-      <div class="flag-card">
-        <h3>Threats of arrest or immediate legal action</h3>
-        <p>The IRS does not threaten jail time, deportation, or police involvement in initial contact. This is always a scam. Hang up and report it to the Treasury Inspector General at 1-800-366-4484.</p>
+    <!-- Stage 1 -->
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <p class="stage-step">Stage 1</p>
+        <h3>How they reach you</h3>
+        <p>An unexpected text, email or call that looks official.</p>
       </div>
-      <div class="flag-card">
-        <h3>Gift card or wire transfer payment demands</h3>
-        <p>No government agency accepts payment in gift cards, cryptocurrency, or wire transfers. These methods are irreversible and untraceable — that's exactly why scammers demand them.</p>
-      </div>
-      <div class="flag-card">
-        <h3>Artificial urgency ("act within 24 hours")</h3>
-        <p>Pressure to respond immediately is a core scam mechanic. Legitimate agencies allow time to respond and always provide written notice before any enforcement action.</p>
-      </div>
-      <div class="flag-card">
-        <h3>Generic messages with no personalization</h3>
-        <p>Greetings like "Dear taxpayer" or "Dear customer" are a strong signal of a bulk phishing attempt. Legitimate messages address you by full name from a verified sender.</p>
-      </div>
-      <div class="flag-card">
-        <h3>Suspicious URLs with extra words or domains</h3>
-        <p>Lookalike URLs such as <em style="color:var(--fs-blue)">irs.gov.irstaxrefund.online</em> are phishing traps. The real domain is always the last part before the first slash. Only use addresses you type directly into your browser.</p>
-      </div>
-      <div class="flag-card">
-        <h3>IRS notices about a return you didn't file</h3>
-        <p>Someone may have used your SSN to file fraudulently. Act immediately: respond to the IRS notice, visit <em style="color:var(--fs-blue)">identitytheft.irs.gov</em>, and request an Identity Protection PIN.</p>
-      </div>
-      <div class="flag-card">
-        <h3>Tax preparer who won't let you review your return</h3>
-        <p>You have the legal right to review and approve your complete return before signing. A preparer who won't show you the full return or promises unusually large refunds is a serious warning sign.</p>
-      </div>
-      <div class="flag-card">
-        <h3>Unsolicited requests for your SSN by phone or email</h3>
-        <p>Legitimate organizations request your SSN through secure, verified channels — never cold calls or unsolicited emails. Do not provide it. Hang up and contact the organization via their official website.</p>
+      <div class="stage-cards">
+        <article class="flag">
+          <h4>A message asking for your SSN or bank details</h4>
+          <p class="flag-example"><span class="ex-label">Looks like</span>"Your refund is approved. Verify your SSN and bank account to receive it."</p>
+          <p class="flag-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>Don't reply or click.</b> Check your refund on IRS.gov yourself.<sup class="cite"><a href="#src-7">7</a></sup></span></p>
+        </article>
+        <article class="flag">
+          <h4>A generic greeting</h4>
+          <p class="flag-example"><span class="ex-label">Looks like</span>"Dear Taxpayer, we found a problem with your return."</p>
+          <p class="flag-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>Treat it as phishing.</b> A personal greeting isn't proof it's real, either.<sup class="cite"><a href="#src-17">17</a></sup></span></p>
+        </article>
+        <article class="flag">
+          <h4>A link that only looks like IRS.gov</h4>
+          <p class="flag-example"><span class="ex-label">Looks like</span>irs.gov.irstaxrefund.online</p>
+          <p class="flag-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>Type IRS.gov yourself.</b> Never use links in unsolicited messages.<sup class="cite"><a href="#src-13">13</a>,<a href="#src-14">14</a></sup></span></p>
+        </article>
       </div>
     </div>
+
+    <!-- Stage 2 -->
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1-3 2.3c0 3 6 1.7 6 4.7 0 1.3-1.3 2.5-3 2.5s-3-1.1-3-2.5"/></svg>
+        </div>
+        <p class="stage-step">Stage 2</p>
+        <h3>What they demand</h3>
+        <p>Pressure to pay now, in a way you can't reverse.</p>
+      </div>
+      <div class="stage-cards">
+        <article class="flag">
+          <h4>Deadlines, threats of arrest or legal action</h4>
+          <p class="flag-example"><span class="ex-label">Looks like</span>"FINAL NOTICE: pay within 24 hours or a warrant will be issued."</p>
+          <p class="flag-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>Hang up.</b> Report it to TIGTA at 1-800-366-4484.<sup class="cite"><a href="#src-12">12</a>,<a href="#src-14">14</a>,<a href="#src-22">22</a></sup></span></p>
+        </article>
+        <article class="flag">
+          <h4>Payment by gift card, crypto or wire transfer</h4>
+          <p class="flag-example"><span class="ex-label">Looks like</span>"Settle your balance today with Apple or Google Play gift cards."</p>
+          <p class="flag-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>Stop.</b> No government agency takes gift cards. Report it at ReportFraud.ftc.gov.<sup class="cite"><a href="#src-10">10</a></sup></span></p>
+        </article>
+      </div>
+    </div>
+
+    <!-- Stage 3 -->
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2M15 10h3M15 13h3"/></svg>
+        </div>
+        <p class="stage-step">Stage 3</p>
+        <h3>Signs your identity is already in use</h3>
+        <p>These can mean someone is already using your details. Act right away.</p>
+      </div>
+      <div class="stage-cards">
+        <article class="flag">
+          <h4>A rejected e-file or an IRS notice you can't explain</h4>
+          <p class="flag-example"><span class="ex-label">Looks like</span>"Your e-filed return was rejected. A return with this SSN has already been filed."</p>
+          <p class="flag-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>Respond to the notice</b> and visit IRS Identity Theft Central. Get an IP PIN.<sup class="cite"><a href="#src-10">10</a>,<a href="#src-11">11</a></sup></span></p>
+        </article>
+        <article class="flag">
+          <h4>A preparer who won't let you review your return</h4>
+          <p class="flag-example"><span class="ex-label">Looks like</span>"Just sign here. I'll fill in the rest later."</p>
+          <p class="flag-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>Don't sign a blank or incomplete return.</b> Check they have a PTIN.<sup class="cite"><a href="#src-12">12</a>,<a href="#src-18">18</a>,<a href="#src-19">19</a></sup></span></p>
+        </article>
+      </div>
+    </div>
+    <p class="stage-link"><a href="#compromised">If your identity has been compromised, follow these steps &rarr;</a></p>
   </div>
 </section>
 
@@ -1201,10 +1387,9 @@
 <section id="compromised">
   <div class="container">
 
-    <h2>What to do if your identity is compromised</h2>
+    <h2>If your identity has been stolen</h2>
     <p class="section-intro">
-      Speed matters. The faster you act, the more damage you can limit.
-      Follow these steps in order.
+      Acting quickly limits the damage. Work through these steps in order.
     </p>
 
     <div class="tips-layout">
@@ -1212,36 +1397,43 @@
         <div class="tips-bullet-item">
           <div class="tip-num-badge">01</div>
           <div class="tip-text">
-            <h3>Report to the IRS immediately</h3>
-            <p>Visit <a href="https://www.irs.gov/identity-theft-central" target="_blank" rel="noopener">identitytheft.irs.gov</a> to report tax-related identity theft. The IRS will open an investigation and flag your account to block future fraudulent filings.</p>
+            <h3>Report it to the IRS</h3>
+            <p>Visit <a href="https://www.irs.gov/identity-theft-central" target="_blank" rel="noopener">IRS Identity Theft Central</a> to report tax-related identity theft and file the IRS Identity Theft Affidavit (Form 14039).<sup class="cite"><a href="#src-10">10</a></sup> The IRS will flag your account to block future fraudulent filings.</p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">02</div>
           <div class="tip-text">
             <h3>File a report at IdentityTheft.gov</h3>
-            <p>The FTC's <a href="https://www.identitytheft.gov" target="_blank" rel="noopener">IdentityTheft.gov</a> generates a personalized recovery plan and official report you can use with creditors and law enforcement.</p>
+            <p>The FTC's <a href="https://www.identitytheft.gov" target="_blank" rel="noopener">IdentityTheft.gov</a> reports tax identity theft to both the IRS and FTC, can complete Form 14039 for you online, and generates a personalized recovery plan you can use with creditors and law enforcement.<sup class="cite"><a href="#src-10">10</a></sup></p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">03</div>
           <div class="tip-text">
-            <h3>Place a security freeze with all three bureaus</h3>
-            <p>Contact Equifax, Experian, and TransUnion to freeze your credit immediately. This prevents new accounts from being opened in your name while you recover.</p>
+            <h3>Freeze your credit with all three bureaus</h3>
+            <p>Contact Equifax, Experian and TransUnion. A freeze stops new accounts from being opened in your name while you recover.<sup class="cite"><a href="#src-15">15</a></sup></p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">04</div>
           <div class="tip-text">
-            <h3>Request an IP PIN from the IRS</h3>
-            <p>Even after a compromise event, you can still obtain an Identity Protection PIN to protect all future filings. Sign up at IRS.gov/IPPIN.</p>
+            <h3>Get an IP PIN</h3>
+            <p>Even after your identity has been misused, an Identity Protection PIN protects every future filing. Sign up at IRS.gov/IPPIN.<sup class="cite"><a href="#src-8">8</a>,<a href="#src-11">11</a></sup></p>
           </div>
         </div>
         <div class="tips-bullet-item">
           <div class="tip-num-badge">05</div>
           <div class="tip-text">
-            <h3>Monitor all accounts closely</h3>
-            <p>Review bank statements, credit cards, and credit reports weekly. Set up transaction alerts on all financial accounts. Identity theft effects can surface weeks or months after the initial breach.</p>
+            <h3>Watch your accounts closely</h3>
+            <p>Review bank statements, credit cards and credit reports for activity you didn't authorize.<sup class="cite"><a href="#src-20">20</a>,<a href="#src-21">21</a></sup> Set up transaction alerts too: credit monitoring won't flag money taken directly from your bank account.<sup class="cite"><a href="#src-20">20</a></sup></p>
+          </div>
+        </div>
+        <div class="tips-bullet-item">
+          <div class="tip-num-badge">06</div>
+          <div class="tip-text">
+            <h3>Report the scam message itself</h3>
+            <p>Forward fake IRS emails and texts using the <a href="https://www.irs.gov/help/report-fraud/report-fake-irs-treasury-or-tax-related-emails-and-messages" target="_blank" rel="noopener">IRS reporting guidance</a>, forward scam texts to 7726 (SPAM), and file a report at <a href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener">ReportFraud.ftc.gov</a>.<sup class="cite"><a href="#src-7">7</a>,<a href="#src-8">8</a></sup></p>
           </div>
         </div>
       </div>
@@ -1254,150 +1446,41 @@
 </section>
 
 
-<!-- ── Resources ────────────────────────────────────────────── -->
+<!-- ── Sources ──────────────────────────────────────────────── -->
 <section id="resources">
   <div class="container">
 
-    <h2>Sources and resources</h2>
-    <p class="section-intro">This guide draws from the following authoritative sources.</p>
+    <details class="sources-details">
+      <summary><h2>Sources</h2><span class="sources-count">24 sources and further reading</span></summary>
+    <ol class="footnotes">
+      <li id="src-1">F-Secure, US Scam Intelligence &amp; Impacts Report 2026, US Consumer Market Survey, n=1,000. <a class="fn-url" href="https://www.f-secure.com/en/partners/insights/scam-intelligence-and-impacts-report-2026" target="_blank" rel="noopener">f-secure.com/en/partners/insights/scam-intelligence-and-impacts-report-2026</a></li>
+      <li id="src-2">FTC, Consumer Sentinel Network Data Book 2024. <a class="fn-url" href="https://www.ftc.gov/reports/consumer-sentinel-network-data-book-2024" target="_blank" rel="noopener">ftc.gov/reports/consumer-sentinel-network-data-book-2024</a></li>
+      <li id="src-3">FTC, Top Text Scams of 2024, Apr 2025. <a class="fn-url" href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024" target="_blank" rel="noopener">ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024</a></li>
+      <li id="src-4">GASA, State of Scams USA 2026, survey of 3,110 US adults, Mar to Apr 2026. <a class="fn-url" href="https://www.gasa.org/research" target="_blank" rel="noopener">gasa.org/research</a></li>
+      <li id="src-5">CyberSecurityNews, IRS-themed phishing domains, Broadcom/Symantec data, Feb 2025. <a class="fn-url" href="https://cybersecuritynews.com" target="_blank" rel="noopener">cybersecuritynews.com</a></li>
+      <li id="src-6">GBHackers, IRS typosquatter and malicious domain activity, Feb 2025. <a class="fn-url" href="https://gbhackers.com" target="_blank" rel="noopener">gbhackers.com</a></li>
+      <li id="src-7">FTC, That text or email about your &ldquo;tax refund&rdquo; is a scam, Jan 2026. <a class="fn-url" href="https://consumer.ftc.gov/consumer-alerts/2026/01/text-or-email-about-your-tax-refund-scam" target="_blank" rel="noopener">consumer.ftc.gov/consumer-alerts/2026/01/text-or-email-about-your-tax-refund-scam</a></li>
+      <li id="src-8">IRS, IRS, Security Summit urge taxpayers, tax pros to &ldquo;Pause. Verify. Report.&rdquo;, IR-2026-145, Nov 2026. <a class="fn-url" href="https://www.irs.gov/newsroom/irs-security-summit-urge-taxpayers-tax-pros-to-pause-verify-report" target="_blank" rel="noopener">irs.gov/newsroom/irs-security-summit-urge-taxpayers-tax-pros-to-pause-verify-report</a></li>
+      <li id="src-9">National Cybersecurity Alliance, Cybersecurity Tips for Tax Season, Feb 2026. <a class="fn-url" href="https://www.staysafeonline.org/articles/cybersecurity-tips-for-tax-season-how-to-protect-your-identity-and-refund" target="_blank" rel="noopener">staysafeonline.org/articles/cybersecurity-tips-for-tax-season-how-to-protect-your-identity-and-refund</a></li>
+      <li id="src-10">FTC, Tax Identity Theft Awareness. <a class="fn-url" href="https://consumer.ftc.gov/features/tax-identity-theft-awareness" target="_blank" rel="noopener">consumer.ftc.gov/features/tax-identity-theft-awareness</a></li>
+      <li id="src-11">IRS, Get an Identity Protection PIN. <a class="fn-url" href="https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin" target="_blank" rel="noopener">irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin</a></li>
+      <li id="src-12">IRS, Dirty Dozen tax scams for 2026, IR-2026-30, Mar 2026. <a class="fn-url" href="https://www.irs.gov/newsroom/dirty-dozen-tax-scams-for-2026-irs-reminds-taxpayers-to-watch-out-for-dangerous-threats" target="_blank" rel="noopener">irs.gov/newsroom/dirty-dozen-tax-scams-for-2026-irs-reminds-taxpayers-to-watch-out-for-dangerous-threats</a></li>
+      <li id="src-13">Check Point Research, Tax Season Scams: How to Protect Yourself from Cyber Security Threats, Apr 2025. <a class="fn-url" href="https://blog.checkpoint.com/research/tax-season-scams-how-to-protect-yourself-from-cyber-security-threats/" target="_blank" rel="noopener">blog.checkpoint.com/research/tax-season-scams-how-to-protect-yourself-from-cyber-security-threats</a></li>
+      <li id="src-14">IRS, Recognize tax scams and fraud, updated Apr 2026. <a class="fn-url" href="https://www.irs.gov/help/tax-scams/recognize-tax-scams-and-fraud" target="_blank" rel="noopener">irs.gov/help/tax-scams/recognize-tax-scams-and-fraud</a></li>
+      <li id="src-15">FTC, Credit Freezes and Fraud Alerts, Aug 2025. <a class="fn-url" href="https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts" target="_blank" rel="noopener">consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts</a></li>
+      <li id="src-16">IRS, How to know it&rsquo;s really the IRS calling or knocking on your door, updated Oct 2026. <a class="fn-url" href="https://www.irs.gov/newsroom/how-to-know-its-really-the-irs-calling-or-knocking-on-your-door-collection" target="_blank" rel="noopener">irs.gov/newsroom/how-to-know-its-really-the-irs-calling-or-knocking-on-your-door-collection</a></li>
+      <li id="src-17">FTC, How To Recognize and Avoid Phishing Scams, Sep 2022. <a class="fn-url" href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" target="_blank" rel="noopener">consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams</a></li>
+      <li id="src-18">IRS, Choosing a tax professional, updated Aug 2026. <a class="fn-url" href="https://www.irs.gov/tax-professionals/choosing-a-tax-professional" target="_blank" rel="noopener">irs.gov/tax-professionals/choosing-a-tax-professional</a></li>
+      <li id="src-19">Yale Cybersecurity, Protect your identity during tax season. <a class="fn-url" href="https://cybersecurity.yale.edu/monthly-tip/march-cybersecurity-awareness-tip-protect-your-identity-during-tax-season" target="_blank" rel="noopener">cybersecurity.yale.edu/monthly-tip/march-cybersecurity-awareness-tip-protect-your-identity-during-tax-season</a></li>
+      <li id="src-20">FTC, What To Know About Identity Theft, Sep 2024. <a class="fn-url" href="https://consumer.ftc.gov/articles/what-know-about-identity-theft" target="_blank" rel="noopener">consumer.ftc.gov/articles/what-know-about-identity-theft</a></li>
+      <li id="src-21">FTC, Free Credit Reports, Jun 2026. <a class="fn-url" href="https://consumer.ftc.gov/articles/free-credit-reports" target="_blank" rel="noopener">consumer.ftc.gov/articles/free-credit-reports</a></li>
+      <li id="src-22">TIGTA, Submit a Complaint. <a class="fn-url" href="https://www.tigta.gov/reportcrime-misconduct" target="_blank" rel="noopener">tigta.gov/reportcrime-misconduct</a></li>
+      <li id="src-23">FTC, Malware: How To Protect Against, Detect, and Remove It, Apr 2025. <a class="fn-url" href="https://consumer.ftc.gov/articles/how-recognize-remove-avoid-malware" target="_blank" rel="noopener">consumer.ftc.gov/articles/how-recognize-remove-avoid-malware</a></li>
+      <li id="src-24">Chubb, 9 tips to help protect your identity during tax season. <a class="fn-url" href="https://www.chubb.com/us-en/individuals-families/resources/9-tips-to-help-protect-your-identity-during-tax-season.html" target="_blank" rel="noopener">chubb.com/us-en/individuals-families/resources/9-tips-to-help-protect-your-identity-during-tax-season.html</a></li>
+    </ol>
 
-    <div class="resources-grid">
-      <a class="resource-link" href="https://www.f-secure.com/en/partners/newsroom/scammers-taking-advantage-of-tax-season-as-filing-deadline-draws-near" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">F-Secure</span>
-          Scammers Taking Advantage of Tax Season
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.f-secure.com/en/articles/gift-card-scams" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">F-Secure</span>
-          Gift Card Scams Guide
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.f-secure.com/us-en/articles/identity-theft-scams-why-do-criminals-want-your-personal-data" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">F-Secure</span>
-          Why Criminals Want Your Personal Data
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.f-secure.com/en/articles/trending-fake-sms-scam-text-messages-you-should-ignore" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">F-Secure</span>
-          Fake SMS Scam Text Messages to Ignore
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://cybersecurity.yale.edu/monthly-tip/march-cybersecurity-awareness-tip-protect-your-identity-during-tax-season" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">Yale Cybersecurity</span>
-          Protect Your Identity During Tax Season
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.staysafeonline.org/articles/cybersecurity-tips-for-tax-season-how-to-protect-your-identity-and-refund" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">National Cybersecurity Alliance</span>
-          Cybersecurity Tips for Tax Season
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.morganstanley.com/articles/tax-season-cybersecurity-tips" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">Morgan Stanley</span>
-          Tax Season Cybersecurity Tips
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.chubb.com/us-en/individuals-families/resources/9-tips-to-help-protect-your-identity-during-tax-season.html" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">Chubb</span>
-          9 Tips to Protect Your Identity This Tax Season
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.allstate.com/resources/identity-protection/tax-season" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">Allstate</span>
-          Identity Protection During Tax Season
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://blog.checkpoint.com/research/tax-season-scams-how-to-protect-yourself-from-cyber-security-threats/" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">Check Point Research</span>
-          Tax Season Scams: Cybersecurity Threats
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.wbay.com/2026/01/29/identity-thieves-take-advantage-tax-season/" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">WBAY News</span>
-          Identity Thieves Take Advantage of Tax Season (2026)
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.youtube.com/watch?v=Wrfgj7pvDJY" target="_blank" rel="noopener">
-        <span class="r-icon">▶</span>
-        <div>
-          <span class="r-source">YouTube</span>
-          Tax Season Scam Awareness Video
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.ftc.gov/reports/consumer-sentinel-network-data-book-2024" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">FTC</span>
-          Consumer Sentinel Network Data Book 2024
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://cybersecuritynews.com" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">CyberSecurityNews</span>
-          IRS-Themed Phishing Domains — Broadcom/Symantec Data (Feb 2025)
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://gbhackers.com" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">GBHackers</span>
-          IRS Typosquatter and Malicious Domain Activity (Feb 2025)
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">FTC</span>
-          Top Text Scams of 2024 (April 2025)
-        </div>
-      </a>
-
-      <a class="resource-link" href="https://www.gasa.org/research" target="_blank" rel="noopener">
-        <span class="r-icon">🔗</span>
-        <div>
-          <span class="r-source">GASA</span>
-          Global State of Scams 2025 (n=46,000, 42 countries)
-        </div>
-      </a>
-    </div>
+    <p class="further-reading"><strong>Further reading:</strong> <a href="https://www.fcc.gov/consumers/scam-alert/tax-season-phone-scams-and-taxpayer-id-theft" target="_blank" rel="noopener">FCC: Tax Season Phone Scams and Taxpayer ID Theft</a> &middot; <a href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener">FTC: ReportFraud.ftc.gov</a> &middot; <a href="https://www.f-secure.com/en/partners/newsroom/scammers-taking-advantage-of-tax-season-as-filing-deadline-draws-near" target="_blank" rel="noopener">F-Secure: Scammers Taking Advantage of Tax Season</a> &middot; <a href="https://www.f-secure.com/en/articles/gift-card-scams" target="_blank" rel="noopener">F-Secure: Gift Card Scams Guide</a> &middot; <a href="https://www.f-secure.com/us-en/articles/identity-theft-scams-why-do-criminals-want-your-personal-data" target="_blank" rel="noopener">F-Secure: Why Criminals Want Your Personal Data</a> &middot; <a href="https://www.f-secure.com/en/articles/trending-fake-sms-scam-text-messages-you-should-ignore" target="_blank" rel="noopener">F-Secure: Fake SMS Scam Text Messages to Ignore</a> &middot; <a href="https://www.morganstanley.com/articles/tax-season-cybersecurity-tips" target="_blank" rel="noopener">Morgan Stanley: Tax Season Cybersecurity Tips</a> &middot; <a href="https://www.allstate.com/resources/identity-protection/tax-season" target="_blank" rel="noopener">Allstate: Identity Protection During Tax Season</a> &middot; <a href="https://www.wbay.com/2026/01/29/identity-thieves-take-advantage-tax-season/" target="_blank" rel="noopener">WBAY News: Identity Thieves Take Advantage of Tax Season (2026)</a> &middot; <a href="https://www.youtube.com/watch?v=Wrfgj7pvDJY" target="_blank" rel="noopener">YouTube: Tax Season Scam Awareness Video</a></p>
+    </details>
   </div>
 </section>
 
@@ -1429,7 +1512,7 @@
 
   <div class="footer-bottom">
     <p>&copy; 2026 F-Secure Corporation. All rights reserved.</p>
-    <p>Tax Season Security Guide &middot; For educational purposes. All source links above.</p>
+    <p>Tax Season Security Guide &middot; For educational purposes.</p>
   </div>
 </footer>
 
@@ -1521,6 +1604,27 @@
       document.querySelector('.threat-content[data-threat="' + btn.dataset.threat + '"]').classList.add('active');
     });
   });
+}());
+
+// Open collapsed sources when a citation is followed
+(function () {
+  var details = document.querySelector('.sources-details');
+  if (!details) return;
+  function openFor(hash) {
+    if (!hash || hash.indexOf('#src-') !== 0) return;
+    var target = document.querySelector(hash);
+    if (!target) return;
+    details.open = true;
+    target.scrollIntoView({ block: 'center' });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('sup.cite a');
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, '', a.getAttribute('href'));
+    openFor(a.getAttribute('href'));
+  });
+  openFor(location.hash);
 }());
 
 </script>
