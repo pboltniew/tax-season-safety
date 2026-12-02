@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stay Safe This 2027 Tax Season | F-Secure</title>
   <link rel="icon" type="image/png" href="Assets/images/favicon.png" />
@@ -1020,6 +1021,25 @@
       .footer-top { flex-direction: column; }
       .footer-links { gap: 20px; }
     }
+    /* ── Mobile and accessibility refinements ─────────────── */
+    section[id] { scroll-margin-top: 124px; }
+    .carousel-dots { flex-wrap: wrap; }
+    .carousel-dot { position: relative; }
+    .carousel-dot::before { content: ''; position: absolute; inset: -10px -6px; }
+    sup.cite a { padding: 0 2px; }
+    .stats-carousel-wrapper { touch-action: pan-y; }
+    @media (max-width: 900px) {
+      #tips .tips-sticky-image img { height: 280px; }
+    }
+    @media (max-width: 640px) {
+      .hero-image { max-width: 300px; }
+      .tips-sticky-image { display: none; }
+      sup.cite a { padding: 4px 3px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -1075,7 +1095,7 @@
       </p>
     </div>
     <div class="hero-image">
-      <img src="Assets/images/hero-image.png" alt="Stay protected this tax season" />
+      <img src="Assets/images/hero-image.webp" alt="Stay protected this tax season" width="900" height="900" fetchpriority="high" decoding="async" />
     </div>
   </div>
 </section>
@@ -1279,7 +1299,7 @@
       </div>
 
       <div class="tips-sticky-image">
-        <img src="Assets/images/On-the-go-Man-on-phone.jpg" alt="8 things to do right now" />
+        <img src="Assets/images/On-the-go-Man-on-phone.webp" alt="Person checking a message on their phone" width="1600" height="1067" loading="lazy" decoding="async" />
       </div>
     </div>
 
@@ -1439,7 +1459,7 @@
       </div>
 
       <div class="tips-sticky-image">
-        <img src="Assets/images/On-the-go-woman-browsing-phone-on-train.jpg" alt="What to do if your identity is compromised" />
+        <img src="Assets/images/On-the-go-woman-browsing-phone-on-train.webp" alt="Woman using her phone on a train" width="1600" height="1066" loading="lazy" decoding="async" />
       </div>
     </div>
   </div>
@@ -1516,117 +1536,6 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var wrapper = document.querySelector('.stats-carousel-wrapper');
-  var track   = document.querySelector('.stats-carousel-track');
-  var dotsEl  = document.querySelector('.carousel-dots');
-  if (!wrapper || !track || !dotsEl) return;
-
-  var cards   = Array.from(track.children);
-  var GAP     = 18;
-  var current = 0;
-  var perView = 3;
-  var pages   = 1;
-  var timer;
-
-  function getPerView() {
-    return window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
-  }
-
-  function layout() {
-    perView = getPerView();
-    var ww = wrapper.offsetWidth;
-    var cardW = (ww - GAP * (perView - 1)) / perView;
-    cards.forEach(function (c) { c.style.width = cardW + 'px'; });
-    pages = Math.ceil(cards.length / perView);
-
-    dotsEl.innerHTML = '';
-    for (var i = 0; i < pages; i++) {
-      var dot = document.createElement('button');
-      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
-      (function (idx) {
-        dot.addEventListener('click', function () { goTo(idx); resetTimer(); });
-      }(i));
-      dotsEl.appendChild(dot);
-    }
-
-    if (current >= pages) current = 0;
-    goTo(current, false);
-  }
-
-  function goTo(page, animate) {
-    if (animate === false) track.style.transition = 'none';
-    current = page;
-    var ww = wrapper.offsetWidth;
-    var cardW = (ww - GAP * (perView - 1)) / perView;
-    var offset = current * perView * (cardW + GAP);
-    track.style.transform = 'translateX(-' + offset + 'px)';
-    if (animate === false) {
-      track.offsetHeight;
-      track.style.transition = '';
-    }
-    dotsEl.querySelectorAll('.carousel-dot').forEach(function (d, i) {
-      d.classList.toggle('active', i === current);
-    });
-  }
-
-  function next() { goTo((current + 1) % pages); }
-
-  function resetTimer() {
-    clearInterval(timer);
-    timer = setInterval(next, 4000);
-  }
-
-  layout();
-  resetTimer();
-
-  wrapper.addEventListener('mouseenter', function () { clearInterval(timer); });
-  wrapper.addEventListener('mouseleave', resetTimer);
-
-  var resizeTimer;
-  window.addEventListener('resize', function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(layout, 150);
-  });
-}());
-
-// Threats tabs
-(function () {
-  var navItems = document.querySelectorAll('.threat-nav-item');
-  var panels   = document.querySelectorAll('.threat-content');
-  navItems.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      navItems.forEach(function (b) { b.classList.remove('active'); });
-      panels.forEach(function (p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      document.querySelector('.threat-content[data-threat="' + btn.dataset.threat + '"]').classList.add('active');
-    });
-  });
-}());
-
-// Open collapsed sources when a citation is followed
-(function () {
-  var details = document.querySelector('.sources-details');
-  if (!details) return;
-  function openFor(hash) {
-    if (!hash || hash.indexOf('#src-') !== 0) return;
-    var target = document.querySelector(hash);
-    if (!target) return;
-    details.open = true;
-    target.scrollIntoView({ block: 'center' });
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('sup.cite a');
-    if (!a) return;
-    e.preventDefault();
-    history.replaceState(null, '', a.getAttribute('href'));
-    openFor(a.getAttribute('href'));
-  });
-  openFor(location.hash);
-}());
-
-</script>
+<script src="Assets/js/main.js" defer></script>
 </body>
 </html>
