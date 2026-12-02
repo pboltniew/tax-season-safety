@@ -187,56 +187,23 @@
       font-weight: 600;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2px;
+    /* ── Sub-nav (in-page sections), shared with the Older Adults hub ── */
+    .subnav {
+      position: sticky; top: 59px; z-index: 99;
+      background: #FAF5F5; border-bottom: 1px solid #EDEFF2; padding: 8px 0;
     }
-
-    .nav-link {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-1);
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
-      white-space: nowrap;
+    .subnav .subnav-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; gap: 12px; overflow-x: auto; scrollbar-width: none;
     }
-
-    .nav-link:hover {
-      color: var(--fs-blue);
-      background: rgba(0, 60, 255, 0.05);
+    .subnav .subnav-inner::-webkit-scrollbar { display: none; }
+    .subnav .subnav-label { font-size: 13px; font-weight: 700; color: #0A1E3C; white-space: nowrap; margin-right: 6px; }
+    .subnav a {
+      font-size: 13px; font-weight: 600; color: #3D5370; text-decoration: none;
+      padding: 5px 12px; border-radius: 6px; white-space: nowrap;
     }
-
-    /* ── Breadcrumb ───────────────────────────────────────── */
-    .breadcrumb {
-      position: sticky;
-      top: 58px;
-      z-index: 99;
-      background: var(--bg-alt);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 10px 0;
-    }
-
-    .breadcrumb-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--text-3);
-    }
-
-    .breadcrumb-trail {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .breadcrumb a { color: var(--fs-blue); }
-    .breadcrumb span { color: var(--border); }
+    .subnav a:hover { color: #003CFF; background: rgba(0, 60, 255, 0.05); text-decoration: none; }
+    @media (max-width: 640px) { .subnav .subnav-inner { padding: 0 16px; } }
 
 
     /* ── Hero ─────────────────────────────────────────────── */
@@ -997,15 +964,6 @@
     }
 
     @media (max-width: 768px) {
-      .breadcrumb-inner { padding: 0 8px; }
-      .nav-links {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        max-width: 100%;
-      }
-      .nav-links::-webkit-scrollbar { display: none; }
-      .nav-link { padding: 6px 10px; }
       .hero .container { flex-direction: column; align-items: stretch; gap: 36px; }
       .hero-image { flex: 0 0 auto; width: 100%; max-width: 420px; margin: 0 auto; }
       .hero-sub { margin-bottom: 0; }
@@ -1071,17 +1029,16 @@
 </nav>
 
 <!-- ── Sub-nav ─────────────────────────────────────────────── -->
-<div class="breadcrumb">
-  <div class="breadcrumb-inner">
-    <div class="nav-links">
-      <a class="nav-link" href="#stats">Threat Stats</a>
-      <a class="nav-link" href="#audio">Threat Briefing</a>
-      <a class="nav-link" href="#threats">Scammer Tactics</a>
-      <a class="nav-link" href="#tips">Protect Yourself</a>
-      <a class="nav-link" href="#red-flags">Red Flags</a>
-      <a class="nav-link" href="#compromised">If Targeted</a>
-      <a class="nav-link" href="#resources">Sources</a>
-    </div>
+<div class="subnav">
+  <div class="subnav-inner">
+    <span class="subnav-label">Tax season safety, 2027</span>
+    <a href="#stats">Threat stats</a>
+    <a href="#audio">Threat briefing</a>
+    <a href="#threats">Scammer tactics</a>
+    <a href="#tips">Protect yourself</a>
+    <a href="#red-flags">Red flags</a>
+    <a href="#compromised">If targeted</a>
+    <a href="#resources">Sources</a>
   </div>
 </div>
 
